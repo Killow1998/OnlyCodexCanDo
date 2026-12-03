@@ -29,16 +29,16 @@ Establish what obligation disappears and what behavior remains. Read [candidate 
 
 ## Make the coherent reduction
 
-- Remove or consolidate the implementation together with obsolete callers, tests, configuration, and documentation.
+- Remove or consolidate the implementation together with obsolete callers, configuration, and documentation.
 - Establish types at external boundaries; remove internal checks already covered by that contract. Keep checks where the guarantee can change.
 - Keep error handlers that own recovery, boundary translation, or cleanup. Remove redundant rethrows and repeated logging; preserve failures instead of masking them as success.
 - Prefer existing language and platform facilities; adopt a maintained dependency when it reduces total ownership cost.
-- Keep useful behavior covered; replace implementation-coupled assertions rather than stacking another test layer. An assertion must distinguish the required result from a plausible wrong result.
+- Flag obsolete, duplicate, or implementation-coupled tests during closeout. Add, change, or remove tests only within the user's test policy and the authorization for this task.
 - Remove all code comments in scope, including explanatory comments and commented-out code; do not add replacement comments. Express intent through names and structure, and move necessary rationale to existing project documentation.
 
 ## Verify and finish
 
-Follow the agreed acceptance method, preferring focused existing E2E checks through the requested entry and actual configuration. Add checks only for an uncovered consequential risk within that method.
+Follow the agreed acceptance method, preferring focused existing E2E checks through the requested entry and actual configuration.
 
 Reuse valid evidence; investigate changed behavior or unresolved failures without weakening correct expectations. Inspect the diff and stop when the requested reduction has adequate evidence.
 

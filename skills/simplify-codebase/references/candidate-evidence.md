@@ -19,7 +19,7 @@ Implementation leaves the requested scope free of code comments, including expla
 
 ### Unused public surface
 
-Prove that no production, dynamic, wire, or external consumer remains. Remove the implementation, export, documentation, tests that only pin it, and any compatibility promise together.
+Prove that no production, dynamic, wire, or external consumer remains. Remove the implementation, export, documentation, and any compatibility promise together.
 
 ### Duplicate source of truth
 
@@ -41,7 +41,7 @@ For exception handling, identify the recovery, boundary translation, or cleanup 
 
 Ask which incorrect user-visible result an assertion rejects. Internal call counts, private structure, source-string matches, and duplicate happy paths often miss real defects or break on a behavior-preserving refactor. Keep contractual protocol or generated-format assertions where the representation itself is the public behavior.
 
-Reuse the existing behavior check before adding another. A relevant existing failure or a representative wrong-result comparison can show that it detects a regression; do not require a mutation campaign for every test. Keep mandatory release checks and follow the user's agreed acceptance method.
+Reuse the existing behavior check. A relevant existing failure or a representative wrong-result comparison can show that it detects a regression; do not require a mutation campaign for every test. Keep mandatory release checks and follow the user's agreed acceptance method.
 
 ### Hand-rolled infrastructure
 

@@ -1,0 +1,1 @@
+- You MUST NOT add or modify tests unless the user explicitly asks. This includes unit tests, E2E tests, temporary test scripts, and experiment fixtures. Guides and Skills follow the same boundary.

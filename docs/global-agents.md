@@ -30,6 +30,7 @@ Add only preferences the user has actually selected:
 | [Recorded time zone](../templates/optional/timezone.md) | Applies a chosen IANA zone to agent-created records. |
 | [Repository safety](../templates/optional/repository-safety.md) | Adds stricter Git and unrelated-work protections. |
 | [UI verification](../templates/optional/ui-verification.md) | Avoids UI unit tests and gives visual acceptance to the user. |
+| [Tests by explicit request](../templates/optional/test-policy.md) | Add or modify tests only when the user explicitly asks. |
 
 When selected, place the naming instruction first, followed by the collaborative opening, in the user's chosen language. Names are conversational preferences, not project attribution. Personal names and resolved host values stay out of the public template.
 
@@ -62,7 +63,7 @@ When adopting `code.md`, move the selected coding and lint rules out of the alwa
 
 For this selected preference, replace the existing reporting line rather than append a second rule:
 
-> Organize replies and documents around the reader’s question. Use familiar technical terms for findings from tools and working notes. Lead with the result and keep useful evidence and detail. State facts and unknowns directly, label inferences with their basis, and state each limitation that affects judgment once. In instant messages, omit sentence-final periods.
+> Organize replies and documents around the reader’s question. Use familiar technical terms for findings from tools and working notes. When the user needs a decision, lead with your recommendation and where it applies. When the user asks for a result, say how much of the goal was achieved. Name the version, branch, or operating conditions when they affect the conclusion. State facts and unknowns directly, label inferences with their basis, and state each limitation that affects judgment once. In instant messages, omit sentence-final periods.
 
 Keep inference labels generic in public templates; a private configuration may use the user's selected assistant nickname. Select the sentence-punctuation preference independently; it applies to instant messages.
 
@@ -70,7 +71,7 @@ Keep inference labels generic in public templates; a private configuration may u
 
 ## Deployment
 
-Compose the core and selected preferences by meaning: merge overlaps while preserving authorization boundaries and read triggers. Use a short opening and compact list unless the user prefers another format. Omit module headings, explanations, and examples; time-zone and guide-routing preferences need only one line each. Keep conditional procedures in the linked guides or Skills.
+Compose the core and selected preferences by meaning: merge overlaps while preserving authorization boundaries and read triggers. If a selected test policy conflicts with project requirements, bring the specific conflict to the user before changing tests. Use a short opening and compact list unless the user prefers another format. Omit module headings, explanations, and examples; time-zone and guide-routing preferences need only one line each. Keep conditional procedures in the linked guides or Skills.
 
 Inspect the existing global file, remove obsolete or repeated rules, and show the proposed result before writing. Ask only about unresolved choices. Back up the old file, apply the selected core and options once, and verify the read-back. Host-specific deployment does not authorize project edits, remote writes, commits, or publication.
 
