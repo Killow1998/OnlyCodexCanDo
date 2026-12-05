@@ -18,16 +18,16 @@ Official documentation may change. Before proposing cleanup, check the current C
 
 ## Measure before diagnosing
 
-Run the bundled metadata-only scanner from the Skill directory:
+Run the scanner from the Skill directory. The examples use `python3` on Linux. In Windows PowerShell, use `py -3.12`.
 
 ```text
-python -B scripts/audit_codex_home.py
+python3 -B scripts/audit_codex_home.py
 ```
 
 Use an explicit path only when auditing a non-default or test directory:
 
 ```text
-python -B scripts/audit_codex_home.py --codex-home <absolute-path> --format json
+python3 -B scripts/audit_codex_home.py --codex-home <absolute-path> --format json
 ```
 
 By default, the scanner reads directory entries and file metadata without opening file contents. It reports apparent bytes, inode-deduplicated unique bytes, allocated bytes when the platform exposes them, duplicate hardlink references, top-level counts, database-like totals, skipped links or junctions, error kinds, and immediate worktree directory count. Identifier-like top-level names are redacted. The scan stops after one million entries by default; use `--max-entries 0` only when an uncapped scan is necessary.
@@ -35,7 +35,7 @@ By default, the scanner reads directory entries and file metadata without openin
 Use a UTC growth window when the question is what changed recently:
 
 ```text
-python -B scripts/audit_codex_home.py --since 2026-08-01
+python3 -B scripts/audit_codex_home.py --since 2026-08-01
 ```
 
 `--since` means 00:00 UTC on the supplied `YYYY-MM-DD` date and reports aggregate recent files and bytes by top-level category. It does not reconstruct historical size; it uses current files whose modification times fall within the window.
@@ -43,7 +43,7 @@ python -B scripts/audit_codex_home.py --since 2026-08-01
 Only when category totals show that sessions dominate and the user approves reading transcript envelopes, opt into a bounded session-overhead sample:
 
 ```text
-python -B scripts/audit_codex_home.py --session-overhead --session-top 3 --format json
+python3 -B scripts/audit_codex_home.py --session-overhead --session-top 3 --format json
 ```
 
 This option opens only the largest selected JSONL files under `sessions` and `archived_sessions`, parses their JSON envelopes transiently, and reports aggregate record and byte counts for compaction, tool output, images, and other controlled categories. It emits only rank, size, modification time, and aggregates—never paths, session IDs, transcript text, tool arguments, or content values. Do not claim it is metadata-only when this option is used.

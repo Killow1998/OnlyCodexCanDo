@@ -40,4 +40,4 @@ Report the maintained entry, relevant result, and any remaining decision or evid
 
 ## Maintaining this Skill
 
-Run `python -B skills/organized-proj/scripts/check.py` from source; add `--check-global` after authorized installation. The check validates packaging and links. Use [behavioral scenarios](tests/scenarios.md) when evaluating trigger accuracy and editing judgment.
+From the repository root, run `python3 -B skills/organized-proj/scripts/check.py` on Linux or `py -3.12 -B skills/organized-proj/scripts/check.py` on Windows; add `--check-global` after authorized installation. The check validates packaging and links. Use [behavioral scenarios](tests/scenarios.md) when evaluating trigger accuracy and editing judgment.

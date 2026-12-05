@@ -10,7 +10,7 @@ Local installation does not require browser consent or a cloud write. Check auth
 
 ## What Codex Should Do
 
-On Windows, use Windows Terminal with a PowerShell profile. Use `python` there, and call `lark-cli.cmd` if PowerShell blocks `lark-cli.ps1`. On Unix systems where `python` is not Python 3, use `python3` for the same commands.
+Bash examples use `python3`. In Windows PowerShell, use `py -3.12` and put multiline commands on one line. Use `lark-cli.cmd` if PowerShell blocks `lark-cli.ps1`.
 
 The helper supports Python 3.8 and newer. Python 3.9+ provides `zoneinfo`; on Python 3.8 the optional `backports.zoneinfo` package enables arbitrary IANA zones, while the default `Asia/Shanghai` and explicit `UTC` modes work without that dependency.
 
@@ -19,8 +19,8 @@ Install the repo and local skill:
 ```bash
 git clone https://github.com/Killow1998/OnlyCodexCanDo.git
 cd OnlyCodexCanDo
-python skills/lark-worklog-archive/scripts/install.py
-python -B skills/lark-worklog-archive/scripts/check.py --check-global
+python3 skills/lark-worklog-archive/scripts/install.py
+python3 -B skills/lark-worklog-archive/scripts/check.py --check-global
 ```
 
 Install or check `lark-cli`:
@@ -45,14 +45,14 @@ On Windows Terminal / PowerShell, use the `.cmd` wrapper if `lark-cli.ps1` is bl
 Check existing CLI app/config before initializing (always through the passthrough so the managed store is used):
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth status
-python skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli config show
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth status
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli config show
 ```
 
 The helper retains its existing configuration under `~/.codex/memories/runtime/lark-cli/config/`. On first use it may copy pre-existing config and Linux-style data directories into that runtime root. This is a compatibility behavior, not a purely read-only probe. Use its `--lark-cli` passthrough to keep app/profile selection consistent while troubleshooting:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth status
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth status
 ```
 
 Configuration location is not necessarily credential location. In `lark-cli 1.0.87`, [Windows uses DPAPI-encrypted HKCU registry values](https://github.com/larksuite/cli/blob/v1.0.87/internal/keychain/keychain_windows.go); [macOS uses Keychain and Linux encrypted files](https://github.com/larksuite/cli/blob/v1.0.87/internal/keychain/keychain.go). The old claim that native and managed Windows commands necessarily rotate two separate file-token copies was incorrect. Verify the actual account and backend before attributing failure to split stores.
@@ -83,13 +83,13 @@ Keep frequently updated work in project docs; authenticate only when the user re
 Only initialize a new CLI app/config when no existing config is present. Reinstalling this skill should not create a new Feishu app. If the user already has a Feishu CLI app, tell them to choose or reuse it instead of creating a parallel app.
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli config init --new
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli config init --new
 ```
 
 When initial consent or confirmed expiry/revocation requires it, start user authorization (same command on Linux, macOS, and Windows PowerShell). This grants a renewable but not permanent session:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth login \
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth login \
   --recommend \
   --domain docs,drive,markdown \
   --scope "search:docs:read" \
@@ -100,12 +100,12 @@ python skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth lo
 Generate and display a QR code from the returned `verification_url`, then stop and let the user finish browser authorization. After the user confirms, complete the same device flow yourself and verify the live token before writing anything:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth qrcode \
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth qrcode \
   "<verification_url>" \
   --output "lark-auth.png"
-python skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth login \
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth login \
   --device-code "<device_code>"
-python skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth status \
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth status \
   --json \
   --verify
 ```
@@ -113,38 +113,38 @@ python skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth st
 Remove the task-created QR image after authorization. Then run doctor before writing anything:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --doctor
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --doctor
 ```
 
 For reinstall/recovery when the user already has a worklog, register the existing current-month document only. This must not create a new monthly document:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --init --existing-only
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --init --existing-only
 ```
 
 If search cannot find the old document but the user provides a known document URL/token, register it explicitly:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --init --existing-only --doc "<existing-doc-url-or-token>"
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --init --existing-only --doc "<existing-doc-url-or-token>"
 ```
 
 Only for first setup with no existing worklog, and only after the user confirms creating a new monthly document:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --init
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --init
 ```
 
 Then run doctor again:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --doctor
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --doctor
 ```
 
 Windows PowerShell uses the same Python entry point:
 
 ```powershell
-python skills/lark-worklog-archive/scripts/archive_worklog.py --doctor
-python skills/lark-worklog-archive/scripts/archive_worklog.py --init --existing-only
+py -3.12 skills/lark-worklog-archive/scripts/archive_worklog.py --doctor
+py -3.12 skills/lark-worklog-archive/scripts/archive_worklog.py --init --existing-only
 ```
 
 ## Daily Use
@@ -156,7 +156,7 @@ Daily writing style is defined in [worklog-writing-guide.md](worklog-writing-gui
 If the work produced a document, issue, PR, or commit that should be easy to open later, include a Markdown link in the item:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py \
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py \
   --item "工作记录 / 知识管理::结果::编写 [使用说明](https://example.com/docx/xxx)，用于团队查看。"
 ```
 
@@ -167,7 +167,7 @@ Real Feishu/Lark document links are allowed only in runtime worklog items or loc
 Team mode must be explicit:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py \
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py \
   --init \
   --team \
   --team-id "<team-name>" \
@@ -177,7 +177,7 @@ python skills/lark-worklog-archive/scripts/archive_worklog.py \
 Team writes must include an author:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py \
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py \
   --team \
   --author "Alice" \
   --item "工作记录 / 知识管理::工作内容::完善授权向导。"
@@ -192,7 +192,7 @@ Refer to the Checks section in [SKILL.md](../SKILL.md) for `--doctor` and releas
 Preview parsed structure:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py \
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py \
   --structure-only \
   --item "ROS / SLAM::结果::验证 Humble launch smoke。"
 ```
@@ -200,7 +200,7 @@ python skills/lark-worklog-archive/scripts/archive_worklog.py \
 Repair one day:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py \
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py \
   --normalize-only \
   --date 05-20-2026
 ```
@@ -208,7 +208,7 @@ python skills/lark-worklog-archive/scripts/archive_worklog.py \
 Repair the current month:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py \
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py \
   --normalize-only \
   --all-dates
 ```

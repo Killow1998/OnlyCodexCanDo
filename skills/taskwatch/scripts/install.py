@@ -93,17 +93,10 @@ The monitor provides:
 
 ## Quick Start
 
-1. Edit the actual job command:
+From the scaffold root:
 
-```bash
-.codex_monitor/run_command.sh
-```
-
-2. Review monitor config:
-
-```bash
-.codex_monitor/monitor.env
-```
+1. Edit the job command in `.codex_monitor/run_command.sh`.
+2. Review the configuration in `.codex_monitor/monitor.env`.
 
 3. If email is wanted and `.codex_monitor/email.env` does not already exist:
 
@@ -114,26 +107,26 @@ cp .codex_monitor/email.env.example .codex_monitor/email.env
 4. Start the long-running job through the wrapper:
 
 ```bash
-./run_with_monitor.sh
+bash ./run_with_monitor.sh
 ```
 
 Compatibility alias:
 
 ```bash
-./run_train_with_monitor.sh
+bash ./run_train_with_monitor.sh
 ```
 
 5. Generate one manual hourly report without sending mail:
 
 ```bash
-CODEX_MONITOR_SKIP_EMAIL=1 .codex_monitor/scripts/hourly_check.sh
+CODEX_MONITOR_SKIP_EMAIL=1 bash .codex_monitor/scripts/hourly_check.sh
 ```
 
-6. Install or remove the user timer:
+6. Install or remove the user timer. The timer service executes the hourly script directly and requires a scaffold on an executable filesystem.
 
 ```bash
-.codex_monitor/scripts/install_systemd_timer.sh
-.codex_monitor/scripts/uninstall_systemd_timer.sh
+bash .codex_monitor/scripts/install_systemd_timer.sh
+bash .codex_monitor/scripts/uninstall_systemd_timer.sh
 ```
 
 ## Notes
@@ -1478,9 +1471,9 @@ def print_install_summary(scaffold_root: Path, workspace: Path, config: InstallC
     else:
         print(f"[summary] email: not configured; fill {monitor_dir / 'email.env'} later if needed")
     print(f"[next] edit {monitor_dir / 'run_command.sh'} if the inferred command is not final")
-    print(f"[next] start the job with {scaffold_root / 'run_with_monitor.sh'}")
-    print(f"[next] test one report with CODEX_MONITOR_SKIP_EMAIL=1 {monitor_dir / 'scripts' / 'hourly_check.sh'}")
-    print(f"[next] install the timer with {monitor_dir / 'scripts' / 'install_systemd_timer.sh'}")
+    print(f"[next] start the job with bash {shell_quote(str(scaffold_root / 'run_with_monitor.sh'))}")
+    print(f"[next] test one report with CODEX_MONITOR_SKIP_EMAIL=1 bash {shell_quote(str(monitor_dir / 'scripts' / 'hourly_check.sh'))}")
+    print(f"[next] on an executable filesystem, install the timer with bash {shell_quote(str(monitor_dir / 'scripts' / 'install_systemd_timer.sh'))}")
 
 
 def write_files(workspace: Path, file_map: dict[str, str], *, force: bool, dry_run: bool) -> None:

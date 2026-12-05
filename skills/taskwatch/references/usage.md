@@ -131,14 +131,14 @@ bash ./run_with_monitor.sh
 手动生成一次巡检报告：
 
 ```bash
-CODEX_MONITOR_SKIP_EMAIL=1 .codex_monitor/scripts/hourly_check.sh
+CODEX_MONITOR_SKIP_EMAIL=1 bash .codex_monitor/scripts/hourly_check.sh
 ```
 
 timer 的服务直接执行生成的巡检脚本，部署 timer 时应将脚手架放在允许执行的文件系统上。安装或移除 timer：
 
 ```bash
-.codex_monitor/scripts/install_systemd_timer.sh
-.codex_monitor/scripts/uninstall_systemd_timer.sh
+bash .codex_monitor/scripts/install_systemd_timer.sh
+bash .codex_monitor/scripts/uninstall_systemd_timer.sh
 ```
 
 ## 卸载

@@ -9,7 +9,7 @@ Archive only on request. Project docs remain the daily record; cloud auth must n
 
 Real Feishu document URLs, OpenID values, app IDs, tokens, secrets, and local registry values are runtime/private data only. Do not commit them to Git.
 
-Command examples assume a repo checkout. When running from the installed copy, replace `skills/lark-worklog-archive` with `~/.codex/skills/lark-worklog-archive`.
+Bash examples use `python3` from the repository root. In Windows PowerShell, use `py -3.12` and put multiline commands on one line. When running from the installed copy, replace `skills/lark-worklog-archive` with `~/.codex/skills/lark-worklog-archive`.
 
 ## Output Rules
 
@@ -31,7 +31,7 @@ Command examples assume a repo checkout. When running from the installed copy, r
 2. Preview the final structure for non-trivial entries:
 
    ```bash
-   python skills/lark-worklog-archive/scripts/archive_worklog.py \
+   python3 skills/lark-worklog-archive/scripts/archive_worklog.py \
      --preview \
      --item "工作记录 / 知识管理::结果::运行 check.py 通过。"
    ```
@@ -39,7 +39,7 @@ Command examples assume a repo checkout. When running from the installed copy, r
 3. Archive through the helper with `--queue-failed` so a failed write is not lost:
 
    ```bash
-   python skills/lark-worklog-archive/scripts/archive_worklog.py \
+   python3 skills/lark-worklog-archive/scripts/archive_worklog.py \
      --queue-failed \
      --item "工作记录 / 知识管理::背景与目标::为了后续周报和复盘，需要让工作记录从流水账变成总结。" \
      --item "工作记录 / 知识管理::工作内容::完成 X。" \
@@ -60,19 +60,19 @@ Use the current stable CLI. See [references/setup.md](references/setup.md) for v
 Run doctor when setup, auth, registry, or document access may be stale:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --doctor
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --doctor
 ```
 
 Use the passthrough for this helper's selected configuration. Credential storage is platform-specific; a different config directory does not prove a separate token store:
 
 ```bash
-python skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth status
+python3 skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth status
 ```
 
 Run release checks before sharing changes:
 
 ```bash
-python skills/lark-worklog-archive/scripts/check.py
+python3 skills/lark-worklog-archive/scripts/check.py
 ```
 
 ## References
