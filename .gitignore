@@ -4,3 +4,5 @@ __pycache__/
 .lark-worklog-archive-tmp/
 lark-worklog-content-*.xml
 skills/lark-worklog-archive/references/monthly-docs.local.json
+taskwatch.env
+email.env

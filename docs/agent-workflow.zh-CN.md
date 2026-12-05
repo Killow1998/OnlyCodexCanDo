@@ -46,7 +46,7 @@ Skill 要求先访谈、创建文件、启动 subagent 或向外部写入时，�
 
 反复冲突应改来源。例如，某个工具被定义为可选时，不应同时引入强制使用它的规则；触发过宽的 Skill 应缩小触发范围，或改成仅显式调用，而不是往全局核心里不断补反制条款。具体方法见 [Skill 选择与多主机使用](skill-management.zh-CN.md)。
 
-更新模型指令时，检查现有规则有没有为了缩短回复而牺牲清晰度或完整性。OpenAI 建议新接入 GPT-6.2 API 时从 `medium` 起步。已有任务要调整推理档位，先用代表性案例比较效果。参见 [OpenAI 提示与迁移指南](https://developers.openai.com/api/docs/guides/latest-model)。
+更新模型指令时，检查现有规则有没有为了缩短回复而牺牲清晰度或完整性。已有任务要调整推理档位，先用代表性案例比较效果。参见 [OpenAI 提示与迁移指南](https://developers.openai.com/api/docs/guides/latest-model)。
 
 ### 仅在用户明确要求时使用子 Agent
 
@@ -131,7 +131,7 @@ Skill 要求先访谈、创建文件、启动 subagent 或向外部写入时，�
 
 ## 渐进式项目记录
 
-重要阶段后，用 [`organized-proj`](../skills/organized-proj/SKILL.md) 整理项目现有记录。另见[部署与可选参考](workspace-continuous-documentation.zh-CN.md)。
+重要阶段后，如已选装，用 [`organized-proj`](../skills/organized-proj/SKILL.md) 整理项目现有记录。另见[部署与可选参考](workspace-continuous-documentation.zh-CN.md)。
 
 ## Skill 打包门槛
 

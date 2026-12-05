@@ -228,7 +228,7 @@ printf '%s\n' ".codex_monitor/run_command.sh" > "$STATE_DIR/run_command.txt"
 
 cd "$WORKSPACE"
 set +e
-"$MONITOR_DIR/run_command.sh" 2>&1 | tee "$log_file"
+bash "$MONITOR_DIR/run_command.sh" 2>&1 | tee "$log_file"
 exit_code="${PIPESTATUS[0]}"
 set -e
 
@@ -247,7 +247,7 @@ exit "$exit_code"
 
 TRAIN_WRAPPER_COMPAT_TEMPLATE = """#!/usr/bin/env bash
 set -euo pipefail
-exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/run_with_monitor.sh" "$@"
+exec bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/run_with_monitor.sh" "$@"
 """
 
 

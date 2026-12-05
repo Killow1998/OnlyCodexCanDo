@@ -9,6 +9,8 @@ TaskWatch 有两种部署方式，二者解决的问题不同：
 
 Windows 下只使用全局 goal 终态邮件 hook，不部署 workspace-local training 或长任务 monitor。
 
+命令示例从仓库根目录运行，Linux 使用 Python 3.9 或更新版本的 `python3`，Windows 全局 Hook 可用 `py -3.12`。从已安装副本运行时，将 `skills/taskwatch` 换成实际 Skill 目录。
+
 ## 全局 Goal 邮件 Hook
 
 ### Codex Desktop App 历史验证记录
@@ -26,7 +28,7 @@ Windows 下只使用全局 goal 终态邮件 hook，不部署 workspace-local tr
 
 ```bash
 export TASKWATCH_SENDER_PASSWORD='smtp-app-password'
-python skills/taskwatch/scripts/install_global_hook.py \
+python3 skills/taskwatch/scripts/install_global_hook.py \
   --sender-email sender@example.com \
   --recipient-email receiver@example.com
 ```
@@ -36,7 +38,7 @@ python skills/taskwatch/scripts/install_global_hook.py \
 已有 `~/.codex/taskwatch.env` 时，可以只刷新 hook，不覆盖邮件配置：
 
 ```bash
-python skills/taskwatch/scripts/install_global_hook.py --hook-only
+python3 skills/taskwatch/scripts/install_global_hook.py --hook-only
 ```
 
 `--hook-only` 要求该配置文件已经存在。干净环境先配置 Agent Mail，或提供完整 SMTP 参数；Agent Mail 不需要 SMTP 授权码。安装器会把 `taskwatch.env` 收紧为 `0600`，把私有 state 目录收紧为 `0700`。
@@ -99,7 +101,7 @@ workspace-local monitor 用于训练、评测、批处理等真正长时间运�
 示例：
 
 ```bash
-python skills/taskwatch/scripts/install.py /abs/workspace \
+python3 skills/taskwatch/scripts/install.py /abs/workspace \
   --label "Run Label" \
   --systemd-basename codex-long-job-monitor \
   --job-service optional.service \
@@ -118,10 +120,12 @@ Goal mode 会同时识别 `thread_goal_updated` 和 `update_goal` 终态。自�
 
 `--primary-log`、`--progress-log` 和 `--artifact-dir` 必须是无空白、无单引号且不含 `..` 的相对路径；这是生成 shell 命令的安全边界。每次 `run_with_monitor.sh` 启动都会清除上一次运行生成的 goal 终态和自动绑定 state，但保留 `monitor.env` 中的显式绑定。
 
+使用 `--dry-run` 预览生成路径；只有确认覆盖既有托管文件时才用 `--force`。脚手架包含运行入口 `run_with_monitor.sh`、训练兼容入口 `run_train_with_monitor.sh`、监控目录中的 `monitor.env`、`run_command.sh`、巡检与定时器脚本、邮件配置示例和 README。
+
 启动任务（central 模式下换成 `~/.codex/taskwatch/jobs/<name>/run_with_monitor.sh`）：
 
 ```bash
-./run_with_monitor.sh
+bash ./run_with_monitor.sh
 ```
 
 手动生成一次巡检报告：
@@ -130,7 +134,7 @@ Goal mode 会同时识别 `thread_goal_updated` 和 `update_goal` 终态。自�
 CODEX_MONITOR_SKIP_EMAIL=1 .codex_monitor/scripts/hourly_check.sh
 ```
 
-安装或移除 timer：
+timer 的服务直接执行生成的巡检脚本，部署 timer 时应将脚手架放在允许执行的文件系统上。安装或移除 timer：
 
 ```bash
 .codex_monitor/scripts/install_systemd_timer.sh
@@ -142,19 +146,19 @@ CODEX_MONITOR_SKIP_EMAIL=1 .codex_monitor/scripts/hourly_check.sh
 卸载 workspace-local monitor（默认保留 `email.env`、reports、snapshots、state；加 `--purge` 一并删除；`systemctl` 可用时会先执行 timer 卸载）：
 
 ```bash
-python skills/taskwatch/scripts/install.py /abs/workspace --uninstall
+python3 skills/taskwatch/scripts/install.py /abs/workspace --uninstall
 ```
 
 central 模式的任务用安装时相同的布局参数：
 
 ```bash
-python skills/taskwatch/scripts/install.py /abs/workspace --central --systemd-basename codex-long-job-monitor --uninstall
+python3 skills/taskwatch/scripts/install.py /abs/workspace --central --systemd-basename codex-long-job-monitor --uninstall
 ```
 
 移除全局 Stop hook（只删 `~/.codex/config.toml` 里的托管 block，保留 `taskwatch.env` 与去重状态；加 `--purge` 一并删除）：
 
 ```bash
-python skills/taskwatch/scripts/install_global_hook.py --remove
+python3 skills/taskwatch/scripts/install_global_hook.py --remove
 ```
 
 ## 验证
@@ -162,13 +166,13 @@ python skills/taskwatch/scripts/install_global_hook.py --remove
 修改 Skill 源码后运行发布检查；这不启用真实监控，也不比较全局安装副本：
 
 ```bash
-python -B skills/taskwatch/scripts/check.py
+python3 -B skills/taskwatch/scripts/check.py
 ```
 
 启用通知时，按[验收与恢复](agent-mail.zh-CN.md#验收与恢复)检查实际任务、客户端触发和送达。直接调用下面的脚本只能验证事件解析与发送链路，不能证明客户端会自动触发 Hook；它可能真实发信，只用于已授权的测试：
 
 ```bash
-python -B ~/.codex/skills/taskwatch/scripts/taskwatch_stop_hook.py
+python3 -B ~/.codex/skills/taskwatch/scripts/taskwatch_stop_hook.py
 ```
 
 获准更新全局 Skill 文件后，从源码加 `--check-global` 核对安装副本。保持禁用时，不安装 Hook、启用 timer 或发送测试邮件。

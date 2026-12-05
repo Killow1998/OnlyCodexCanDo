@@ -47,7 +47,7 @@ Do not modify project repositories or remote hosts. Subagents require explicit t
 
 ### Progressive project records
 
-No per-project setup is required. After a meaningful stage, the global rule loads `organized-proj`, which inspects the project and updates only existing relevant records. Domain references under `templates/workspace/` are read only when the task needs them.
+No per-project setup is required. If you select and install `organized-proj`, the global rule calls it after a meaningful stage to update the affected project records. Domain references under `templates/workspace/` are read only when the task needs them.
 
 ## Skills
 
@@ -62,6 +62,8 @@ Select by task; installing everything is unnecessary. Each entry owns its detail
 | `TaskWatch` | Long-job failure and completion notifications | Supports Agent Mail and SMTP. [Agent Mail setup](skills/taskwatch/references/agent-mail.md) · [Usage guide](skills/taskwatch/references/usage.md) |
 
 ## Install A Skill
+
+Use a compatible Python interpreter for the commands below (`python3` on Linux, for example `py -3.12` on Windows). TaskWatch requires Python 3.9+. The Lark archiver includes a Python 3.8 time-zone fallback. Ruff's `py310` setting applies to linted files.
 
 ### `organizedProj`
 

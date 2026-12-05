@@ -9,7 +9,7 @@ Leave one maintained entry from which work can resume, with links to supporting 
 
 ## Establish the scope
 
-1. Identify the current goal, owning workspace, and requested result. Review-only requests produce findings; small edits with no durable result need no record. Preserve unrelated work.
+1. Identify the current goal, owning workspace, and requested result. Update the existing record when the stage changes its conclusion, a lasting decision, or the next action. Review-only requests produce findings. Preserve unrelated work.
 2. Start at the existing current plan or progress entry and follow only relevant links. Reuse stage evidence tied to the affected version and environment; inspect changes or unresolved claims, not the entire project or conversation history.
 3. Reuse existing paths. If no record exists and continuity needs one, create one project-local note. This Skill does not install a directory layout, edit global instructions, or deploy itself.
 

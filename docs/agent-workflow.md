@@ -46,7 +46,7 @@ When a Skill demands a planning interview, new files, subagents, or external wri
 
 Fix the source of recurring conflict. For example, an optional tool rule should not coexist with an imported instruction that makes the same tool mandatory. Narrow an overbroad Skill trigger or make it explicit-only; do not keep adding compensating paragraphs to the global core. See [Skill selection and multi-host use](skill-management.md).
 
-When updating model instructions, review existing rules that reward brevity at the expense of clarity or completeness. OpenAI recommends `medium` as a starting point for a new GPT-6.2 API integration. Evaluate an existing workload on representative tasks before changing its reasoning effort. See the [OpenAI prompting and migration guide](https://developers.openai.com/api/docs/guides/latest-model).
+When updating model instructions, review existing rules that reward brevity at the expense of clarity or completeness. Evaluate an existing workload on representative tasks before changing its reasoning effort. See the [OpenAI prompting and migration guide](https://developers.openai.com/api/docs/guides/latest-model).
 
 ### Subagents only by explicit request
 
@@ -131,7 +131,7 @@ Run the agreed verification and the checks the project requires for the current 
 
 ## Progressive Project Records
 
-After a meaningful stage, use [`organized-proj`](../skills/organized-proj/SKILL.md) to reconcile existing project records. See [deployment and optional references](workspace-continuous-documentation.md).
+When selected and installed, use [`organized-proj`](../skills/organized-proj/SKILL.md) to reconcile existing project records. See [deployment and optional references](workspace-continuous-documentation.md).
 
 ## Packaging Gate
 

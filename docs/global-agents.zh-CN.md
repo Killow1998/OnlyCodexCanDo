@@ -6,7 +6,7 @@
 
 ## 渐进式项目记录
 
-全局文件将项目重要阶段及明确的文档整理、交接请求转入 [`organized-proj`](../skills/organized-proj/SKILL.md)，需要时才加载完整流程。
+用户选装后，全局文件才将项目重要阶段及明确的文档整理、交接请求转入 [`organized-proj`](../skills/organized-proj/SKILL.md)，需要时才加载完整流程。
 
 配置全局文件时：
 

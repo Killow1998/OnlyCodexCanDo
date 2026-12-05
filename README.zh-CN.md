@@ -47,7 +47,7 @@
 
 ### 渐进式项目记录
 
-不需要逐项目配置。重要阶段完成后，全局规则加载 `organized-proj`；它检查项目，只更新已有且相关的记录。`templates/workspace/` 下的领域参考只在当前任务需要时读取。
+不需要逐项目配置。选装后，重要阶段完成时全局规则才加载 `organized-proj`；它检查项目，只更新已有且相关的记录。`templates/workspace/` 下的领域参考只在当前任务需要时读取。
 
 ## Skills
 
@@ -62,6 +62,8 @@
 | `TaskWatch` | 长任务失败与完成通知 | 支持 Agent Mail 和 SMTP。[Agent Mail 配置](skills/taskwatch/references/agent-mail.zh-CN.md) · [使用说明](skills/taskwatch/references/usage.md) |
 
 ## 安装 Skill
+
+下方命令使用相应组件的 Python 解释器，Linux 通常用 `python3`，Windows 例如 `py -3.12`。TaskWatch 需要 Python 3.9 或更新版本；飞书归档脚本保留了 Python 3.8 的时区兼容逻辑。Ruff 的 `py310` 设置只作用于参与 lint 的文件。
 
 ### `organizedProj`
 

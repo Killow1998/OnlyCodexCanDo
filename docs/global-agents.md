@@ -6,7 +6,7 @@ The [minimal core](../templates/AGENTS.global.md) keeps cross-task judgment, ini
 
 ## Progressive project records
 
-The global file routes meaningful project stages and explicit documentation or handoff requests to [`organized-proj`](../skills/organized-proj/SKILL.md); its procedure loads only when needed.
+When the user selects and installs the Skill, route meaningful project stages and explicit documentation or handoff requests to [`organized-proj`](../skills/organized-proj/SKILL.md); its procedure loads only when needed.
 
 During global setup:
 
