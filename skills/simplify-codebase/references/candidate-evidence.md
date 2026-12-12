@@ -41,7 +41,7 @@ For exception handling, identify the recovery, boundary translation, or cleanup 
 
 Ask which incorrect user-visible result an assertion rejects. Internal call counts, private structure, source-string matches, and duplicate happy paths often miss real defects or break on a behavior-preserving refactor. Keep contractual protocol or generated-format assertions where the representation itself is the public behavior.
 
-Reuse the existing behavior check. A relevant existing failure or a representative wrong-result comparison can show that it detects a regression; do not require a mutation campaign for every test. Keep mandatory release checks and follow the user's agreed acceptance method.
+Reuse an existing behavior check when it catches the failure. Derive expected results from the contract or a known correct example. A captured failure can demonstrate regression value. Keep a one-off diagnostic temporary unless the same check would catch a meaningful future regression.
 
 ### Hand-rolled infrastructure
 

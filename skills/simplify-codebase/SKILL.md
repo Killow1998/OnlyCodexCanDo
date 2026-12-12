@@ -19,7 +19,7 @@ Reduce maintenance obligations, not line count alone.
 
 Trace the affected data and control flow across module boundaries. Start with duplicated state, costly dependencies, unused surfaces, and pass-through layers. Check actual callers and relevant dynamic or external consumers before declaring code unused.
 
-Use the **deletion test**: does removing a layer eliminate complexity or spread it into callers? Prefer removal in the first case and preserve the responsibility in the second. If the user requests ablation experiments, compare the relevant before/after behavior; do not invent an experiment for every candidate by default.
+Use the **deletion test**: does removing a layer eliminate complexity or spread it into callers? Prefer removal in the first case and preserve the responsibility in the second. When the answer depends on runtime behavior, compare the relevant outcomes with and without the layer using the same inputs.
 
 Prefer deep modules with small interfaces that localize changes. Inline single-use forwarding with no independent responsibility. Split a heavy module by cohesive responsibilities, not a line quota; extra files or wrappers do not demonstrate decoupling.
 
@@ -33,12 +33,12 @@ Establish what obligation disappears and what behavior remains. Read [candidate 
 - Establish types at external boundaries; remove internal checks already covered by that contract. Keep checks where the guarantee can change.
 - Keep error handlers that own recovery, boundary translation, or cleanup. Remove redundant rethrows and repeated logging; preserve failures instead of masking them as success.
 - Prefer existing language and platform facilities; adopt a maintained dependency when it reduces total ownership cost.
-- Flag obsolete, duplicate, or implementation-coupled tests during closeout. Add, change, or remove tests only within the user's test policy and the authorization for this task.
+- During closeout, identify the regression each affected test catches. Consolidate duplicates, replace implementation details with observable outcomes, and add coverage for meaningful gaps. Preserve required checks and distinct failure cases.
 - Remove all code comments in scope, including explanatory comments and commented-out code; do not add replacement comments. Express intent through names and structure, and move necessary rationale to existing project documentation.
 
 ## Verify and finish
 
-Follow the agreed acceptance method, preferring focused existing E2E checks through the requested entry and actual configuration.
+Honor explicit acceptance criteria. For user flows, prefer focused existing E2E checks through the actual entry point and configuration.
 
 Reuse valid evidence; investigate changed behavior or unresolved failures without weakening correct expectations. Inspect the diff and stop when the requested reduction has adequate evidence.
 

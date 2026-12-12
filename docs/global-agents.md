@@ -31,7 +31,7 @@ Add only preferences the user has actually selected:
 | [Recorded time zone](../templates/optional/timezone.md) | Applies a chosen IANA zone to agent-created records. |
 | [Repository safety](../templates/optional/repository-safety.md) | Adds stricter Git and unrelated-work protections. |
 | [UI verification](../templates/optional/ui-verification.md) | Avoids UI unit tests and gives visual acceptance to the user. |
-| [Tests by explicit request](../templates/optional/test-policy.md) | Add or modify tests only when the user explicitly asks. |
+| [Independent verification](../templates/optional/test-policy.md) | Replaces the core verification rule. Choose verification methods independently and keep tests with lasting regression value. |
 
 When selected, place the naming instruction first, followed by the collaborative opening, in the user's chosen language. Keep personal names and resolved host values out of the public template.
 
@@ -90,7 +90,7 @@ model_verbosity = "medium"
 
 ## Deployment
 
-Compose the core and selected preferences by meaning: merge overlaps while preserving authorization boundaries and read triggers. If a selected test policy conflicts with project requirements, bring the specific conflict to the user before changing tests. Use a short opening and compact list unless the user prefers another format. Omit module headings, explanations, and examples; time-zone and guide-routing preferences need only one line each. Keep conditional procedures in the linked guides or Skills.
+Compose the core and selected preferences by meaning: merge overlaps while preserving authorization boundaries and read triggers. When the user selects independent verification, replace legacy test bans and per-check approval rules. Preserve explicit user constraints and required project checks. Use a short opening and compact list unless the user prefers another format. Omit module headings, explanations, and examples; time-zone and guide-routing preferences need only one line each. Keep conditional procedures in the linked guides or Skills.
 
 Inspect the existing global file, remove obsolete or repeated rules, and show the proposed result before writing. Ask only about unresolved choices. Back up the old file, apply the selected core and options once, and verify the read-back. Host-specific deployment does not authorize project edits, remote writes, commits, or publication.
 

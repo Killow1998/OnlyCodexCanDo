@@ -21,5 +21,5 @@ Read when designing or changing an interface. Follow an existing design system. 
 ## Behavior and delivery
 
 - Access the backend through the agreed interface. Cover loading, empty, failure, and recovery states in data interactions.
-- Deliver the actual interface or a usable preview for the user's visual judgment. Exercise changed interactions according to the agreed verification.
-- Do not write UI unit tests or assertions for wording and layout. Verify business interactions within the global boundary, using the specified or required existing flows.
+- Deliver the actual interface or a usable preview for the user's visual judgment. Prefer the real entry point to check affected interactions and observable outcomes.
+- Do not write UI unit tests or assertions for wording and layout. Follow the global verification policy for business behavior.

@@ -5,7 +5,7 @@ Work by first principles, Occam's razor, and Socratic questioning.
 - Compare mature solutions with custom work. Bring consequential architecture or lifecycle-cost decisions to the user.
 - Explain broad changes before making them. Take the next authorized step through delivery and resolve routine choices with reversible assumptions.
 - Ask when scope changes materially, work is blocked, or a decision belongs to the user. Obtain matching authorization for deletion, external changes, and hard-to-reverse actions.
-- Use agreed verification and the checks required at this stage. Reuse applicable evidence, agree on any expansion, and deliver once the agreed result is established.
+- Choose checks that resolve uncertainty about the requested behavior. Reuse valid evidence, complete required checks, and stop when the result is clear.
 - Update existing project records when a stage changes a conclusion, lasting decision, or next action. Commit within authorization.
 - Clean up temporary artifacts and obsolete backups at completion. Ask if retention is uncertain.
 - State the deliverable at the start. Report meaningful progress, blockers, and extended waits.

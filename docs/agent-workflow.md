@@ -108,7 +108,7 @@ When compatibility is required, prefer an explicit version boundary, migration p
 - Implement the requested behavior without adding adjacent features, future extension points, or explanatory scaffolding. When unrequested work is removed, remove its narrative residue too: names, comments, tests, commits, and pull-request summaries should describe the delivered behavior, not advertise unrelated omissions.
 - This applies to every delivered surface, including UI, help, and documentation—not just pull requests. User-facing text should explain the product, not repeat the development prompt or display the agent's internal constraints.
 - Use file length, cyclomatic complexity, nesting depth, and dependency count as review signals rather than universal gates. A project-owned limit may be enforced, but do not create a global threshold that merely pushes one responsibility into more files or wrappers.
-- Following [poteto's development guide](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/guide/09-make-it-yours.md#fix-the-environment-with-correct), prevent invalid states through architecture or types first. For remaining statically detectable errors, reuse project lint rules with actionable diagnostics; add a custom rule only when it covers a consequential gap and remove it when the structure makes the error impossible. Check that a real violation fails and valid code passes; unit tests do not replace static enforcement. Fix runtime failures in the implementation and use the agreed verification for that behavior.
+- Following [poteto's development guide](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/guide/09-make-it-yours.md#fix-the-environment-with-correct), prevent invalid states through architecture or types first. For remaining statically detectable errors, reuse project lint rules with actionable diagnostics; add a custom rule only when it covers a consequential gap and remove it when the structure makes the error impossible. Check that a real violation fails and valid code passes; unit tests do not replace static enforcement. Fix runtime failures in the implementation and verify the observable behavior.
 - Do not add hashes, frozen contracts, baselines, gates, shadow state, or bespoke validation by default. First name the concrete failure they prevent and why Git, versioning, primary keys, transactions, uniqueness, types, or ordinary targeted tests are insufficient. Preserve existing safeguards and use stricter controls at authentication, data-safety, irreversible-operation, release, and other demonstrated high-risk boundaries.
 - For a non-obvious problem, use evidence to locate the broken responsibility, constraint, invariant, or data flow. Scope the repair by that root cause, crossing module boundaries when necessary and removing related workarounds. Explain broad changes before implementation; a quick patch that leaves the cause intact becomes a pattern future agents may copy.
 - Grow working systems in layers that have met the agreed acceptance criteria.
@@ -121,13 +121,13 @@ When work spans several hosts, projects, or requested outputs, check each target
 
 ## Verification That Serves Delivery
 
-Define what the user should be able to observe. Use the smallest check within the agreed verification that can establish that result. When verifying a user flow, prefer its actual entry point.
+Start with the outcome the user can observe. Independently choose, write, change, and run tests and conduct experiments as needed. Respect explicit user constraints and complete the project's required checks for the current stage.
 
-Reuse evidence that still applies to the affected version, configuration, and environment. Recheck affected results within the agreed scope when the change or new evidence warrants it. If a check fails, distinguish a product regression from a stale assertion, an environment problem, or an unrelated failure. Preserve correct expectations and stop when the requested result has sufficient evidence.
+Reuse evidence that still applies to the current version, configuration, and environment. Before adding a check, identify the concrete error it could catch and the decision its result could change. Use the least costly method that answers the question and stop when the evidence is sufficient.
+
+Clean up temporary diagnostic scripts when the task ends. Keep regression tests that fail on incorrect behavior and survive equivalent refactors. Derive expectations from requirements, interface contracts, or known correct results. When a check fails, distinguish a regression from a stale assertion, an environment problem, or an unrelated failure. Preserve correct expectations.
 
 For UI, figures, documents, and prose, fix obvious technical defects and provide the actual artifact for human review. The user decides whether presentation and expression are satisfactory. Do not write unit tests or permanent assertions for temporary wording, element positions, figure choices, or layout.
-
-Run the agreed verification and the checks the project requires for the current stage. Before expanding verification, explain which decision the additional check would change and agree on the scope with the user. Skills and guides follow the same boundary.
 
 ## Progressive Project Records
 

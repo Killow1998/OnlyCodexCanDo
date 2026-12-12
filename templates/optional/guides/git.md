@@ -8,9 +8,9 @@ Enter code closeout and global refactoring: deeply simplify and restructure the 
 
 Remove meaningless repeated null checks and defensive boundary checks. Before introducing complex logic for hypothetical low-probability concurrency or security scenarios, agree with the user on the concrete risk, likelihood, and code cost. Validate external input at the system entry and convert it to definite types; trust that contract internally and remove repeated validation. Remove abstractions and designs that serve no purpose. Inline logic used only once when it has no independent complexity; avoid unnecessary try/catch blocks and function splitting. Remove all code comments in scope, abandoned code, and redundant explanations so the code explains itself and reflects the current design.
 
-Review data and control flow across the codebase and fix structural causes rather than local symptoms. Preserve readability and extensibility, clarify module boundaries, and remove implicit coupling so changing or adding a module does not require system-wide debugging. Split overloaded files along cohesive responsibilities. Follow the global rules for test changes and verification scope.
+Review data and control flow across the codebase and fix structural causes rather than local symptoms. Preserve readability and extensibility, clarify module boundaries, and remove implicit coupling so changing or adding a module does not require system-wide debugging. Split overloaded files along cohesive responsibilities.
 
-When installed, `simplify-codebase` defines the closeout procedure. Otherwise use the guidance above. The user's test policy and verification scope apply in both cases.
+When installed, `simplify-codebase` defines the closeout procedure. Otherwise use the guidance above. In either case, apply the global verification policy when assessing regression value.
 
 ## Commit and push
 
