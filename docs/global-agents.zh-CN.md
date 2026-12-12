@@ -25,6 +25,7 @@
 | --- | --- |
 | [中文优先](../templates/optional/chinese-first.md) | 中文交流和说明，技术标识保留原文。 |
 | [协作称呼](../templates/optional/collaboration-names.md) | 设置私有称呼，以协作开头鼓励独立判断。 |
+| [提交署名](../templates/optional/commit-attribution.zh-CN.md) | 助手提交自己参与完成的改动时，以共同作者署名，用户保留主作者身份。 |
 | [仅在明确要求时使用子 Agent](../templates/optional/subagent-context.md) | 用户未授权当前任务或范围时不委派。 |
 | [默认不使用 Git worktree](../templates/optional/no-worktrees.md) | 除非用户要求，否则留在当前 checkout。 |
 | [记录时区](../templates/optional/timezone.md) | Agent 创建的记录使用选定 IANA 时区。 |
@@ -32,7 +33,9 @@
 | [UI 验证](../templates/optional/ui-verification.md) | 不写 UI 单元测试，视觉验收交给用户。 |
 | [明确要求才改测试](../templates/optional/test-policy.zh-CN.md) | 用户明确要求时才新增或修改测试。 |
 
-选用后，按用户选定的语言，将称呼说明放在首句，协作开头紧随其后。称呼是对话偏好，不作为项目署名。个人称呼和已填写的主机参数不进入公共模板。
+选用后，按用户选定的语言，将称呼说明放在首句，协作开头紧随其后。个人称呼和已填写的主机参数不进入公共模板。
+
+提交署名与对话称呼独立选择。用用户同意写入提交历史的署名和邮箱，在所选主机的全局 `AGENTS.md` 中填好两个占位符。仅推送已有提交时保留原署名。
 
 ## 按需开发规范
 

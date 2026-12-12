@@ -1,0 +1,1 @@
+- When you create a commit for work you helped produce, keep the user's Git identity for this repository as the primary author. Include `Co-authored-by: {{COAUTHOR_NAME}} <{{COAUTHOR_EMAIL}}>` once in the trailer block, separated from the message body by a blank line.

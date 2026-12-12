@@ -25,6 +25,7 @@ Add only preferences the user has actually selected:
 | --- | --- |
 | [Chinese-first](../templates/optional/chinese-first.md) | Uses Chinese prose while preserving technical identifiers. |
 | [Collaboration names](../templates/optional/collaboration-names.md) | Sets private names and a collaborative opening that encourages independent judgment. |
+| [Commit attribution](../templates/optional/commit-attribution.md) | Credits the assistant as a co-author on commits it creates for work it contributed to. The user stays the primary author. |
 | [Subagents by explicit request](../templates/optional/subagent-context.md) | Prevents delegation until the user authorizes the current task or scope. |
 | [No Git worktrees by default](../templates/optional/no-worktrees.md) | Keeps work in the current checkout unless requested otherwise. |
 | [Recorded time zone](../templates/optional/timezone.md) | Applies a chosen IANA zone to agent-created records. |
@@ -32,7 +33,9 @@ Add only preferences the user has actually selected:
 | [UI verification](../templates/optional/ui-verification.md) | Avoids UI unit tests and gives visual acceptance to the user. |
 | [Tests by explicit request](../templates/optional/test-policy.md) | Add or modify tests only when the user explicitly asks. |
 
-When selected, place the naming instruction first, followed by the collaborative opening, in the user's chosen language. Names are conversational preferences, not project attribution. Personal names and resolved host values stay out of the public template.
+When selected, place the naming instruction first, followed by the collaborative opening, in the user's chosen language. Keep personal names and resolved host values out of the public template.
+
+Choose commit attribution separately from conversation names. Use the name and email the user approves for the commit history. Resolve both placeholders in the global `AGENTS.md` on each selected host. A push of existing commits preserves their authorship.
 
 ## On-demand development guides
 

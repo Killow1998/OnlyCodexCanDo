@@ -1,0 +1,1 @@
+- 提交你参与完成的改动时，保留用户在当前仓库的 Git 主作者身份。提交正文后空一行，在末尾的署名区写一次 `Co-authored-by: {{COAUTHOR_NAME}} <{{COAUTHOR_EMAIL}}>`。
