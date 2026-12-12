@@ -63,11 +63,27 @@ When adopting `code.md`, move the selected coding and lint rules out of the alwa
 
 For this selected preference, replace the existing reporting line rather than append a second rule:
 
-> Organize replies and documents around the reader’s question. Use familiar technical terms for findings from tools and working notes. When the user needs a decision, lead with your recommendation and where it applies. When the user asks for a result, say how much of the goal was achieved. Name the version, branch, or operating conditions when they affect the conclusion. State facts and unknowns directly, label inferences with their basis, and state each limitation that affects judgment once. In instant messages, omit sentence-final periods.
+> Organize replies and documents around the reader’s question. Use familiar technical terms for findings from tools and working notes. When the user needs a decision, lead with your recommendation and where it applies. When the user asks for a result, say how much of the goal was achieved. Name the version, branch, or operating conditions when they affect the conclusion. State facts and unknowns directly, label inferences with their basis, and state each limitation that affects judgment once.
 
-Keep inference labels generic in public templates; a private configuration may use the user's selected assistant nickname. Select the sentence-punctuation preference independently; it applies to instant messages.
+Keep inference labels generic in public templates. A private configuration may use the assistant nickname the user chose.
+
+Users can choose where to omit sentence-final periods independently.
+
+- For instant messages, add `Omit sentence-final periods in instant messages` when requested.
+- For the global `AGENTS.md`, use one sentence per line without a final period when requested. Preserve dots in paths, commands, and identifiers.
 
 [ASD-STE100](https://www.asd-ste100.org/STE_faq.html) provides a reference for consistent terminology, explicit actors, and unambiguous sentences.
+
+## Optional Codex defaults
+
+When the user selects either setting, update that top-level key in the existing `$CODEX_HOME/config.toml` (default `~/.codex/config.toml`). Keep other settings local to each host.
+
+```toml
+personality = "none"
+model_verbosity = "medium"
+```
+
+`personality = "none"` omits the built-in personality section. `model_verbosity = "medium"` requests a moderate level of detail from supported models. See [communication style](https://learn.chatgpt.com/docs/config-file/config-basic#communication-style) and [model settings](https://learn.chatgpt.com/docs/config-file/config-advanced#model-reasoning-verbosity-and-limits).
 
 ## Deployment
 
