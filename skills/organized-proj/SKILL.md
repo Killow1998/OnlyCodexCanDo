@@ -30,7 +30,7 @@ For unclear placement, stale records, or handoff needs, read [the editing guide]
 - Close the plan using the project's convention. The maintained entry serves ordinary handoff; create a separate handoff only when requested or required by the destination, linking to maintained facts rather than duplicating them. Moves and deletions need matching authorization.
 - Remove only task-created scratch that is within the cleanup authorization and whose useful content is already retained. Preserve existing documents, ignored data, experiments, and checkpoints unless separately authorized.
 - Keep private sessions, credentials, host inventories, and local configuration out of public documents. Project-generated docs stay in the owning workspace, not an agent's state directory.
-- Local documentation is sufficient to finish. Cloud archiving, publishing, Git operations, remote edits, and global Skill deployment require matching authorization; they are not implied by document cleanup.
+- Finish locally by default. If the user also requests a Feishu/Lark worklog archive, pass the selected date, project and relevant passages or links to `lark-worklog-archive` when available. Reuse the same evidence without writing a second local report. Publishing, Git operations, remote edits and global Skill deployment require matching authorization.
 
 ## Verify and finish
 

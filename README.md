@@ -16,7 +16,7 @@ Reusable rules, templates, and tools are maintained here and deployed to selecte
 | Preserve project context after a meaningful stage | [Progressive project records](docs/workspace-continuous-documentation.md), [`organized-proj`](skills/organized-proj/SKILL.md) |
 | Select useful Skills and control their triggers | [Skill selection across hosts](docs/skill-management.md), the Skills list below |
 
-After a meaningful stage, `organized-proj` updates the project's existing records on demand. It does not require every repository to install a workflow or adopt fixed directories. Small edits need no record. Cloud archiving, including Feishu/Lark, remains a separate action.
+After a meaningful stage, `organized-proj` updates existing project records as needed. Small edits need no record. Projects need no separate workflow installation or fixed directories. On request, `lark-worklog-archive` takes the selected day's progress from those records and merges it into the monthly Feishu/Lark worklog.
 
 ## Deploy the Workflow
 
@@ -56,7 +56,7 @@ Select by task; installing everything is unnecessary. Each entry owns its detail
 | Skill / plugin | Purpose | Selection and guidance |
 | --- | --- | --- |
 | `codex-home-audit` | Diagnose Codex state size and startup issues | On-demand read-only inspection; cleanup needs separate approval. [Instructions](skills/codex-home-audit/SKILL.md) |
-| `lark-worklog-archive` | Archive selected development results to Feishu/Lark | Use on explicit request; project docs remain the daily record. [Instructions](skills/lark-worklog-archive/SKILL.md) · [Setup, authorization, and validation status](skills/lark-worklog-archive/references/setup.md) |
+| `lark-worklog-archive` | Publish project progress to a monthly Feishu/Lark worklog | Only on request. [Instructions](skills/lark-worklog-archive/SKILL.md) · [Setup, authorization, and validation status](skills/lark-worklog-archive/references/setup.md) |
 | `organizedProj` | Reconcile affected project docs and preserve verified lessons | Bounded stage close-out; reuse existing documents. [Instructions](skills/organized-proj/SKILL.md) |
 | `simplify-codebase` | Code closeout, simplification, and structural review | Preserves required behavior and removes comments in the requested implementation scope. [Instructions](skills/simplify-codebase/SKILL.md) |
 | `TaskWatch` | Long-job failure and completion notifications | Supports Agent Mail and SMTP. [Agent Mail setup](skills/taskwatch/references/agent-mail.md) · [Usage guide](skills/taskwatch/references/usage.md) |
@@ -89,11 +89,13 @@ Install codex-home-audit from https://github.com/Killow1998/OnlyCodexCanDo.git, 
 
 ### `lark-worklog-archive`
 
-Set up local capability first; cloud authorization and archiving wait until needed:
+“Update project progress” stays local. “Archive today's project progress to the Lark worklog” reuses existing records and publishes only that day's changes. The archive Skill also works independently with existing notes. For edits to a specific Lark project document, use `lark-doc`.
 
 ```text
-Install lark-worklog-archive from https://github.com/Killow1998/OnlyCodexCanDo.git and use the current official stable lark-cli. Inspect the existing installation, app/config, and customized files first. Use the official update command for CLI upgrades and preserve configuration and credentials. Do not overwrite unreviewed local Skill changes. Run python -B skills/lark-worklog-archive/scripts/check.py --check-global from source after installation. This setup is local only: do not start login, create a Feishu/Lark app or monthly document, upload work records, or schedule uploads or token keepalive. Project docs remain the daily record. When I explicitly request a Feishu/Lark archive, check authorization and the target document, requesting browser consent only when necessary. Report local checks and cloud validation separately; never put private configuration or credentials in Git.
+Install or update lark-worklog-archive from https://github.com/Killow1998/OnlyCodexCanDo.git. Inspect the app, configuration, and custom files. For an existing CLI, run lark-cli update --check --json and use lark-cli update when needed to reach the latest official stable version. Preserve credentials, selected Skills, and local edits. Run python -B skills/lark-worklog-archive/scripts/check.py --check-global from source after installation. Schedule renewal only if I select it. Keep daily records in the project and upload only on request. Report local checks, user authorization, and document access separately. Keep credentials and private configuration on this host.
 ```
+
+To enable [automatic renewal](skills/lark-worklog-archive/references/setup.md#automatic-user-session-renewal), add “Enable Lark session renewal for the current user.” The scheduler checks every three days by default. An expired session needs a fresh login.
 
 See the [setup guide](skills/lark-worklog-archive/references/setup.md) for commands, auth troubleshooting, and validated versions.
 

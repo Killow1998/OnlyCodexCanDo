@@ -274,6 +274,8 @@ def codex_managed_lark_root() -> str | None:
     configured = os.environ.get("LARK_WORKLOG_LARK_RUNTIME_ROOT")
     if configured:
         return os.path.abspath(os.path.expanduser(configured))
+    if os.path.isfile(os.path.expanduser("~/.config/lark-worklog-archive/use-native-cli")):
+        return None
     return os.path.join(os.path.expanduser("~"), ".codex", "memories", "runtime", "lark-cli")
 
 

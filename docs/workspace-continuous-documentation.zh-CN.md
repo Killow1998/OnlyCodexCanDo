@@ -12,6 +12,10 @@
 
 证据适用性、文档关联与旧记录替代关系由 Skill 的[当前状态与交接指南](../skills/organized-proj/references/editing-guide.md#current-state-and-handoff)统一说明。整理阶段记录时，按 [Skill 流程](../skills/organized-proj/SKILL.md)执行。
 
+## 按需归档到飞书
+
+项目记录回答“现在从哪里接着做”，飞书月度工作记录回答“这一天推进了什么”。用户同时要求整理和归档时，先由 `organized-proj` 更新项目记录，再由 [`lark-worklog-archive`](../skills/lark-worklog-archive/SKILL.md) 复用更新的段落。仅要求归档时直接读取相关记录。飞书写入失败不影响本地收尾，重试时只补云端。
+
 ## 全局部署
 
 配置主机全局 `AGENTS.md` 时，先检查 `organized-proj` 是否已全局安装。未安装时，说明它只负责阶段收尾，并集中询问一次是否从 `skills/organized-proj/` 安装。用户拒绝时，不在 `AGENTS.md` 留下失效的 Skill 引用，改用“按项目现有方式留记录”的通用规则。以后不再逐项目询问。

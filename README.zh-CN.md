@@ -16,7 +16,7 @@
 | 在重要阶段后保留项目上下文 | [渐进式项目记录](docs/workspace-continuous-documentation.zh-CN.md)、[`organized-proj`](skills/organized-proj/SKILL.md) |
 | 选择需要的 Skill，控制触发范围 | [Skill 选择与多主机使用](docs/skill-management.zh-CN.md)、下方的 Skills 清单 |
 
-重要阶段结束后，由 `organized-proj` 按需更新项目现有记录。不要求每个仓库安装工作流或采用固定目录；小改动不记录。飞书等云端归档仍是独立操作。
+重要阶段结束后，`organized-proj` 按需更新项目现有记录。小改动不记录，项目无需单独安装工作流或采用固定目录。需要归档到飞书时，`lark-worklog-archive` 从这些记录中提取指定日期的进展，合并到月度工作记录。
 
 ## 部署工作流
 
@@ -56,7 +56,7 @@
 | Skill / 插件 | 用途 | 使用建议与说明 |
 | --- | --- | --- |
 | `codex-home-audit` | 诊断 Codex 状态目录占用与启动问题 | 按需只读检查；清理另行批准。[入口](skills/codex-home-audit/SKILL.md) |
-| `lark-worklog-archive` | 把选定的开发成果归档到飞书 | 主动要求时使用；日常以项目 docs 为主。[入口](skills/lark-worklog-archive/SKILL.md) · [安装、授权与验证状态](skills/lark-worklog-archive/references/setup.md) |
+| `lark-worklog-archive` | 将项目进展归档到飞书月度工作记录 | 仅在用户要求飞书归档时使用。[入口](skills/lark-worklog-archive/SKILL.md) · [安装、授权与验证状态](skills/lark-worklog-archive/references/setup.md) |
 | `organizedProj` | 整理本次影响的项目文档，保留已验证经验 | 有范围的阶段收尾，复用现有文档。[入口](skills/organized-proj/SKILL.md) |
 | `simplify-codebase` | 代码收尾、简化与结构审阅 | 保留必要行为，实施时清除请求范围内的注释。[入口](skills/simplify-codebase/SKILL.md) |
 | `TaskWatch` | 长任务失败与完成通知 | 支持 Agent Mail 和 SMTP。[Agent Mail 配置](skills/taskwatch/references/agent-mail.zh-CN.md) · [使用说明](skills/taskwatch/references/usage.md) |
@@ -89,11 +89,13 @@
 
 ### `lark-worklog-archive`
 
-先配置本地能力，云端授权和归档留到实际需要时：
+「整理项目进度」只更新本地记录。「把今天的项目进展归档到飞书工作记录」复用已有记录，只写当天的变化。可单独安装，有项目记录就能使用。更新指定的飞书项目文档请使用 `lark-doc`。
 
 ```text
-请从 https://github.com/Killow1998/OnlyCodexCanDo.git 安装 lark-worklog-archive Skill，并使用官方最新稳定版 lark-cli。先检查本机已有安装、app/config 和自定义文件；升级 CLI 时使用官方 update，保留现有配置与凭据。不要覆盖未审阅的本地 Skill 修改。安装后从源码运行 python -B skills/lark-worklog-archive/scripts/check.py --check-global。本次只安装和验证本地能力，不发起登录、不创建飞书应用或月度文档、不上传工作记录，也不设置定时上传或授权保活。日常记录以项目 docs 为主，等我明确要求归档到飞书时，再检查授权与目标文档，只在确有需要时让我完成浏览器授权。最后分别报告本地检查和云端验证状态；私有配置与凭据不得进入 Git。
+请从 https://github.com/Killow1998/OnlyCodexCanDo.git 安装或更新 lark-worklog-archive。核对现有应用、配置和自定义文件。已有 CLI 用 lark-cli update --check --json 检查版本，按需执行 lark-cli update 升级到官方最新稳定版，保留凭据、已选 Skill 和本地修改。安装后从源码运行 python -B skills/lark-worklog-archive/scripts/check.py --check-global。只在我选用自动续期时配置系统定时任务。日常记录留在项目中，仅在我要求时上传到飞书。分别报告本地检查、用户授权和文档访问状态，私有配置与凭据留在本机。
 ```
+
+需要自动续期时，在提示中加上「为当前用户启用飞书自动续期」。系统默认每三天检查一次。已过期的用户授权需要重新登录一次。[续期设置](skills/lark-worklog-archive/references/setup.md#automatic-user-session-renewal)
 
 具体命令、授权排查和已验证版本见[安装说明](skills/lark-worklog-archive/references/setup.md)。
 

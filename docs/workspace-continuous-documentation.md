@@ -12,6 +12,10 @@ Update the project's existing record when its conclusion, a lasting decision, or
 
 The Skill's [current-state and handoff guide](../skills/organized-proj/references/editing-guide.md#current-state-and-handoff) owns evidence applicability, linked context, and superseded records. Follow the [Skill procedure](../skills/organized-proj/SKILL.md) when reconciling a stage.
 
+## Optional Feishu/Lark archive
+
+Project records tell the next contributor where to resume. The monthly worklog tells readers what changed on a given day. When both are requested, let `organized-proj` update the project record and pass the relevant passages to [`lark-worklog-archive`](../skills/lark-worklog-archive/SKILL.md). For archive-only requests, read those passages directly. If publishing fails, the local work is still complete. Retry only the cloud write.
+
 ## Global deployment
 
 When configuring a host-global `AGENTS.md`, check whether `organized-proj` is installed globally. If absent, explain its stage-close behavior and ask once whether to install it from `skills/organized-proj/`. If the user declines, omit the Skill reference and retain a generic instruction to use the project's existing record. Do not ask again in each project.

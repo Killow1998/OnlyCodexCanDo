@@ -6,7 +6,7 @@ This file is for Codex/Agent. Normal users should not need to run these commands
 
 Use the install prompt in the [English README](../../../README.md#lark-worklog-archive) or [中文 README](../../../README.zh-CN.md#lark-worklog-archive). Keep the user-facing prompt there; this guide owns the detailed commands and troubleshooting.
 
-Local installation does not require browser consent or a cloud write. Check authorization when a cloud archive is explicitly requested, and ask for browser consent only when the diagnosed state requires it.
+Local installation works offline with an existing CLI. Check user authorization for requested cloud access or automatic renewal. Ask for browser consent only when the diagnosed state requires it.
 
 ## What Codex Should Do
 
@@ -23,16 +23,16 @@ python3 skills/lark-worklog-archive/scripts/install.py
 python3 -B skills/lark-worklog-archive/scripts/check.py --check-global
 ```
 
-Install or check `lark-cli`:
+Use the latest official stable release. For a new installation:
 
 ```bash
 npx @larksuite/cli@latest install
 lark-cli --version
 ```
 
-Use the current stable CLI and record the version actually checked. On 2026-10-23, `lark-cli 1.0.98` passed Windows version/passthrough checks and the helper's offline release checks. After user reauthorization, live acceptance through the helper's CLI passthrough passed: verified user identity, temporary document creation, fetch, XML append, exact-content readback, and deletion. This covers CLI document access; monthly worklog merging was not exercised by this cloud test. The official updater preserved the selected subset of Skills. An upgrade does not renew expired user consent.
+For maintenance run `lark-cli update --check --json`. When an update is available, preserve local customizations, run `lark-cli update`, then confirm the installed version and selected official Skills. Keep package upgrades separate from scheduled renewal.
 
-The helper expects the `auth status --json --verify` identity/token shape and bypasses the npm `.cmd` shim internally so URL arguments containing `&` remain intact. Record the installed version before diagnosing auth; do not use an upgrade or reinstall as the first repair. For a requested upgrade, use `lark-cli update`; it also syncs official Skills. Preserve customized files before updating and keep existing app/config and credentials. Recheck the helper's commands and release checks, and verify authenticated document access when a cloud archive is next requested.
+The helper bypasses the npm `.cmd` shim internally so URL arguments containing `&` remain intact. Record the version actually checked. Version 1.0.101 was checked on Windows and Linux for CLI updates and local status. Live Windows document creation, fetch, XML append, readback and deletion were last checked on 1.0.98. Verify document access on the next requested archive.
 
 If `npx @larksuite/cli@latest install` fails with an `ERR_REQUIRE_ESM` or dependency engine warning, check Node.js. The current installer may require Node.js `20.12.0` or newer.
 
@@ -42,7 +42,7 @@ On Windows Terminal / PowerShell, use the `.cmd` wrapper if `lark-cli.ps1` is bl
 & "$env:APPDATA\npm\lark-cli.cmd" --version
 ```
 
-Check existing CLI app/config before initializing (always through the passthrough so the managed store is used):
+Check the selected app and configuration before initializing. Compare locally and redact identifiers:
 
 ```bash
 python3 skills/lark-worklog-archive/scripts/archive_worklog.py --lark-cli auth status
@@ -72,11 +72,20 @@ Start with `--lark-cli auth status --json` to inspect local metadata; redact ide
 | Missing scope or resource access | Distinguish incremental user consent, bot app permissions, and a specific document ACL. Do not switch to bot to bypass an error. |
 | Verification explicitly failed | Keep the failure visible even if local metadata says `ready` or `available`. Preserve the original error; do not guess that login will fix it. |
 
-These expiry states and automatic-renewal behavior are defined in the CLI's [token status implementation](https://github.com/larksuite/cli/blob/v1.0.87/internal/auth/token_store.go) and [auth status command](https://github.com/larksuite/cli/blob/v1.0.87/cmd/auth/status.go). Use the returned timestamps rather than assuming a universal permanent login or fixed lifetime.
+See the CLI's [token status implementation](https://github.com/larksuite/cli/blob/main/internal/auth/token_store.go) and [auth status command](https://github.com/larksuite/cli/blob/main/cmd/auth/status.go). Use the returned timestamps to determine expiry.
 
-### Occasional cloud archiving
+## Automatic user session renewal
 
-Keep frequently updated work in project docs; authenticate only when the user requests a cloud archive. Long inactivity can outlast the refresh window and require consent again. Do not add a background keepalive, change account identity, or broaden scopes merely to hide this tradeoff. A future always-on or bot-based workflow needs its own permission and maintenance decision. This helper's user-owned registry and document access cannot be made bot-compatible merely by appending `--as bot`.
+Enable only on request. Compare the native and helper user, app and refresh deadline first. On Linux, even the same account can have independent token stores. To share the native CLI login, create an empty `~/.config/lark-worklog-archive/use-native-cli` file for that user after confirming the intended account. Explicit runtime overrides take priority. Removing the marker restores the previous selection. Leave credentials in their original store.
+
+Run `python3 -B skills/lark-worklog-archive/scripts/renew_auth.py` as that user. The CLI verifies the user and refreshes when due. The script rereads the stored status because the first response can contain pre-refresh timestamps. Exit 0 means a verified user with a valid access token and an unexpired refresh window. Exit 2 indicates missing or expired authorization or no renewal window. For other failures check the CLI path, network and selected identity before requesting consent. A bot check alone cannot satisfy this job.
+
+Schedule the installed script at an interval shorter than the refresh window, typically every three days for a seven-day window. Use the absolute interpreter and script paths, make Node and the CLI available in the scheduler's PATH, and run a first check. Keep the command free of credentials. The job only checks authorization.
+
+- Windows Task Scheduler: use the current user, a three-day trigger, and start when available after missed runs. Inspect the last task result.
+- Linux: use a user service and a persistent systemd calendar timer. Include the NVM bin directory when needed. Inspect the service result and next trigger.
+
+Disable the task or user timer to stop renewal. If the device stays offline beyond the refresh window or consent is revoked, use the login flow below. A login reporting `refresh_token_issued: false` requires the app administrator to enable user token refresh before the next authorization.
 
 ## Initial authorization and recovery
 
@@ -149,14 +158,13 @@ py -3.12 skills/lark-worklog-archive/scripts/archive_worklog.py --init --existin
 
 ## Daily Use
 
-Refer to the Workflow section in [SKILL.md](../SKILL.md) for the daily archive workflow. The user triggers archiving by saying "今日归档", "记录今天工作", or similar.
-
-Daily writing style is defined in [worklog-writing-guide.md](worklog-writing-guide.md). Existing old-style daily sections should be rewritten according to that guide when touched.
+For an explicit Feishu worklog request, follow the [archive workflow](../SKILL.md#workflow) and [writing guide](worklog-writing-guide.md). The agent selects dated changes from project records and passes structured items to the helper. The helper does not scan the workspace or sync edits back from Feishu.
 
 If the work produced a document, issue, PR, or commit that should be easy to open later, include a Markdown link in the item:
 
 ```bash
 python3 skills/lark-worklog-archive/scripts/archive_worklog.py \
+  --existing-only --queue-failed --no-replay-failed \
   --item "工作记录 / 知识管理::结果::编写 [使用说明](https://example.com/docx/xxx)，用于团队查看。"
 ```
 
