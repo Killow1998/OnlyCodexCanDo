@@ -85,6 +85,10 @@ def cli_output(cli, *args):
 def discover(sock, probe):
     bundled = os.environ.get("CODEX_APP_RUNTIME_CLI_PATH")
     cli = bundled or shutil.which("codex")
+    source = "runtime" if bundled else "PATH"
+    if not cli and os.name == "posix":
+        cli = str(Path.home() / ".local/bin/codex")
+        source = "user-bin"
     if not cli or not Path(cli).is_file():
         raise RuntimeError("origin CLI unavailable")
     route = "desktop" if bundled else "unavailable"
@@ -94,7 +98,7 @@ def discover(sock, probe):
     proxy = cli_output(cli, "app-server", "proxy", "--help") if probe or route == "proxy" else ""
     return {
         "cli": cli,
-        "source": "runtime" if bundled else "PATH",
+        "source": source,
         "version": cli_output(cli, "--version") if probe else None,
         "queue": "--thread" in queue and "--message" in queue,
         "proxy": "--sock" in proxy,

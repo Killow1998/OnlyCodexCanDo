@@ -51,7 +51,7 @@ python3 ~/.codex/scripts/project_event.py --job out/build-02 --ssh HOST --remote
 
 优先使用客户端原生会话工具。Windows Desktop 中，可在 Worker 执行时向原会话追加要求，空闲后可在下一条消息中指定模型和推理档位。发送前核对项目、会话和当前轮次。需要严格绑定轮次时，用下方的 `--steer`。
 
-`--probe` 只读取环境和会话。脚本优先使用 `CODEX_APP_RUNTIME_CLI_PATH`，未设置时才查找 `PATH`。它报告实际路径、版本及命令支持情况。`proxy: true` 只表示 CLI 有代理命令。脚本控制 Worker 需要 `owner_connected: true`，即已连到加载该会话的 App Server。桌面队列只负责回传结果。
+`--probe` 只读取环境和会话。脚本优先使用 `CODEX_APP_RUNTIME_CLI_PATH`，未设置时才查找 `PATH`。Unix 非交互式 SSH 找不到命令时，再查 `~/.local/bin/codex`。探测结果包含路径、版本和命令支持情况。`proxy: true` 只表示 CLI 有代理命令。脚本控制 Worker 需要 `owner_connected: true`，即已连到加载该会话的 App Server。桌面队列只负责回传结果。
 
 在 Worker 的工作目录运行。以下示例用临时依赖环境连接已有的私有 WebSocket 控制套接字。在 Unix 上使用默认套接字时可省略 `--sock`。
 

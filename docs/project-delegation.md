@@ -51,7 +51,7 @@ Inherit `CODEX_THREAD_ID` from the originating conversation and launch the scrip
 
 Prefer native session tools. On Windows Desktop, send a new constraint to the active worker or specify a model and reasoning effort in the next message when idle. Confirm the project, thread and active turn first. For strict turn binding use `--steer` below.
 
-`--probe` inspects the environment and thread without sending input. The script uses `CODEX_APP_RUNTIME_CLI_PATH` when set and searches `PATH` otherwise. It reports the selected path, version and command support. `proxy: true` indicates CLI support. Worker control requires `owner_connected: true`, a connection to the App Server that has loaded the thread. The Desktop queue only delivers job results.
+`--probe` inspects the environment and thread without sending input. The script uses `CODEX_APP_RUNTIME_CLI_PATH` when set and searches `PATH` otherwise. On Unix it also checks `~/.local/bin/codex` if the command is missing from a noninteractive SSH session. It reports the selected path, version and command support. `proxy: true` indicates CLI support. Worker control requires `owner_connected: true`, a connection to the App Server that has loaded the thread. The Desktop queue only delivers job results.
 
 Run from the worker's working directory. These examples use an isolated dependency environment and an existing private WebSocket control socket. On Unix, omit `--sock` for the default socket.
 
