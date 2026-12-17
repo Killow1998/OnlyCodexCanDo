@@ -17,7 +17,13 @@ max_concurrent_threads_per_session = 1
 
 ## Receive results
 
-Prefer native completion notifications. For a saved local or remote command result, place the optional [event script](../scripts/project_event.py) at `scripts/project_event.py` on the originating host. Jobs and Windows Desktop queue delivery use the Python 3.10+ standard library. App Server proxy connections also need `wsproto`. The remote host needs only SSH and a POSIX shell.
+Prefer native completion notifications. For a saved local or remote command result, place the optional [event script](../scripts/project_event.py) at `scripts/project_event.py` on the originating host. Jobs and Windows Desktop queue delivery use the Python 3.10+ standard library. For App Server proxy connections, use the uv examples below or install the dependency once in a private directory beside the script. The remote host needs only SSH and a POSIX shell.
+
+```bash
+python3 -m pip install --target ~/.codex/scripts/_project_event_deps 'wsproto>=1.2,<2'
+```
+
+On Windows use `py -3.12 -m pip install --target "$HOME\.codex\scripts\_project_event_deps" 'wsproto>=1.2,<2'`. After installation, run the script directly with Python.
 
 Run from the originating conversation's project directory. Examples assume the default Codex home. On Windows use `py -3.12` and PowerShell paths. Choose a fresh job directory inside the project's existing private output area.
 
@@ -46,6 +52,12 @@ Inherit `CODEX_THREAD_ID` from the originating conversation and launch the scrip
 - **Unix** uses the existing `codex app-server proxy` connection to request [`turn/start`](https://learn.chatgpt.com/docs/app-server) only on an idle originating thread. Specify a nondefault control socket with `--sock PATH`.
 
 `queued` confirms enqueueing and `turn accepted` confirms server acceptance. Verify the actual reply in the original thread. If the connection is unavailable or delivery is uncertain, keep `event.json` and check the thread before sending another message or rerunning the job.
+
+## Standalone Windows execution
+
+Keep existing threads on their original server. To run separately, choose a new socket path inside a directory accessible only to the current user. Run `py -3.12 "$HOME\.codex\scripts\project_event.py" --serve --sock "$privateDir\worker.sock"` in the foreground. Connect the controller to this socket to create a thread. Use the same `--sock` for subsequent commands. Stop the server with Ctrl+C.
+
+The script drops the inherited `CODEX_WINDOWS_REGISTERED_CORE` identity marker only for standalone child processes. It preserves sandbox and approval settings. Desktop sessions prefer the bundled CLI. When PATH points to an npm launcher in a standalone shell, the script resolves the native `codex.exe` from that installation.
 
 ## Continue with the same worker
 

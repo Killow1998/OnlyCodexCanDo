@@ -18,6 +18,7 @@ Use the model and effort in the role TOML. If a role is unavailable, choose an a
 - When the user adds a constraint, confirm the worker and current turn before steering it. If the turn has ended, read the result and start another turn only for unfinished work.
 - When the difficulty changes materially, select a model and reasoning effort for the next turn on the same worker. Keep its context and leave the main conversation on the user's chosen model.
 - Prefer native session tools. Before using the script, run `project_event.py --probe --worker ID` to confirm the connection to the server hosting that worker. Use `--model` when idle or `--steer TURN_ID` while active. Never substitute a queued message for either operation.
+- For a standalone Windows server use `project_event.py --serve --sock PATH` in a private directory. Create and control the worker through the same socket. Keep existing Desktop threads on their original server.
 
 ## Execute and wait
 

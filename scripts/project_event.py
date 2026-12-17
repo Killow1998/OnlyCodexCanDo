@@ -3,10 +3,12 @@
 import argparse
 import json
 import os
+import platform
 import re
 import shlex
 import shutil
 import subprocess
+import sys
 import threading
 from collections import deque
 from pathlib import Path
@@ -17,6 +19,9 @@ class AppServer:
         self.process = process
         self.socket = None
         if proxy:
+            dependencies = Path(__file__).resolve().with_name("_project_event_deps")
+            if dependencies.is_dir():
+                sys.path.insert(0, str(dependencies))
             try:
                 from wsproto import ConnectionType, WSConnection, events
             except ImportError:
@@ -82,16 +87,38 @@ def cli_output(cli, *args):
     return result.stdout.strip() if result.returncode == 0 else ""
 
 
-def discover(sock, probe):
+def resolve_cli():
     bundled = os.environ.get("CODEX_APP_RUNTIME_CLI_PATH")
     cli = bundled or shutil.which("codex")
     source = "runtime" if bundled else "PATH"
+    if not bundled and cli and os.name == "nt" and Path(cli).suffix.lower() != ".exe":
+        arm = platform.machine().lower() in ("arm64", "aarch64")
+        arch, target = ("arm64", "aarch64") if arm else ("x64", "x86_64")
+        package = Path(cli).parent / "node_modules/@openai/codex"
+        native = package / f"node_modules/@openai/codex-win32-{arch}"
+        for root in (native, package):
+            binary = root / "vendor" / f"{target}-pc-windows-msvc" / "bin/codex.exe"
+            if binary.is_file():
+                return str(binary), "npm"
+        raise RuntimeError("Windows requires the native Codex executable. Set CODEX_APP_RUNTIME_CLI_PATH to codex.exe")
     if not cli and os.name == "posix":
         cli = str(Path.home() / ".local/bin/codex")
         source = "user-bin"
     if not cli or not Path(cli).is_file():
         raise RuntimeError("origin CLI unavailable")
-    route = "desktop" if bundled else "unavailable"
+    return cli, source
+
+
+def app_server_environment():
+    env = os.environ.copy()
+    if os.name == "nt":
+        env.pop("CODEX_WINDOWS_REGISTERED_CORE", None)
+    return env
+
+
+def discover(sock, probe):
+    cli, source = resolve_cli()
+    route = "desktop" if source == "runtime" else "unavailable"
     if sock or os.name != "nt":
         route = "proxy"
     queue = cli_output(cli, "queue", "--help") if probe or route == "desktop" else ""
@@ -163,7 +190,7 @@ def dispatch(args, message=None):
                 command.extend(["--sock", args.sock])
         else:
             raise RuntimeError("no supported origin connection")
-        with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
+        with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=app_server_environment() if desktop else None) as process:
             timeout = threading.Timer(20, process.kill)
             timeout.start()
             try:
@@ -193,6 +220,7 @@ def dispatch(args, message=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--probe", action="store_true", help="Inspect the CLI and target thread without sending input")
+    parser.add_argument("--serve", action="store_true", help="Run a standalone App Server in the foreground on a private --sock path")
     parser.add_argument("--sock", help="Existing owning App Server control socket")
     parser.add_argument("--worker", help="Existing worker thread ID in this project")
     parser.add_argument("--message", help="Worker instruction")
@@ -210,6 +238,19 @@ def main():
         if value is not None and not value.strip():
             parser.error(f"--{name} cannot be empty")
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    if args.serve:
+        if not args.sock or any(
+            (args.probe, args.worker, args.message, args.model, args.effort, args.steer, args.job, args.notify, args.ssh, args.remote_cwd, command)
+        ):
+            parser.error("use --serve with only --sock PATH")
+        sock = Path(args.sock).absolute()
+        if not sock.parent.is_dir() or os.path.lexists(sock):
+            parser.error("use a new socket path inside an existing private directory")
+        try:
+            cli, _ = resolve_cli()
+            return subprocess.run([cli, "app-server", "--listen", f"unix://{sock}"], env=app_server_environment(), check=False).returncode
+        except (OSError, RuntimeError) as error:
+            parser.error(str(error))
     if args.probe or args.worker:
         if command or args.job or args.notify or args.ssh or args.remote_cwd:
             parser.error("use probe or worker control separately from jobs")

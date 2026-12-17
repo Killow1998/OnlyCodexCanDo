@@ -17,7 +17,13 @@ max_concurrent_threads_per_session = 1
 
 ## 接收任务结果
 
-优先使用原生完成通知。要保留本地或远程命令的结果时，可把[事件脚本](../scripts/project_event.py)放到发起端的 `scripts/project_event.py`。运行任务和 Windows 桌面队列只需 Python 3.10+ 标准库，连接 App Server 代理另需 `wsproto`。远端仅需已有的 SSH 和 POSIX shell。
+优先使用原生完成通知。要保留本地或远程命令的结果时，可把[事件脚本](../scripts/project_event.py)放到发起端的 `scripts/project_event.py`。运行任务和 Windows 桌面队列只需 Python 3.10+ 标准库。连接 App Server 代理时，可用下方的 uv 示例，或一次性将依赖安装到脚本旁的独立目录。远端仅需已有的 SSH 和 POSIX shell。
+
+```bash
+python3 -m pip install --target ~/.codex/scripts/_project_event_deps 'wsproto>=1.2,<2'
+```
+
+Windows 使用 `py -3.12 -m pip install --target "$HOME\.codex\scripts\_project_event_deps" 'wsproto>=1.2,<2'`。安装后可直接用 Python 运行脚本。
 
 在发起会话的项目目录运行。以下示例使用默认 Codex 主目录。Windows 改用 `py -3.12` 和 PowerShell 路径。运行目录应位于项目已有的私有输出区，每次使用新名称。
 
@@ -46,6 +52,12 @@ python3 ~/.codex/scripts/project_event.py --job out/build-02 --ssh HOST --remote
 - **Unix** 通过已有的 `codex app-server proxy` 连接，仅对空闲的原会话调用 [`turn/start`](https://learn.chatgpt.com/docs/app-server)。非默认控制套接字用 `--sock PATH` 指定。
 
 `queued` 表示消息已入队，`turn accepted` 表示服务已接受请求。以原会话实际出现后续回复为准。连接不可用或送达状态不明时，保留 `event.json` 并先查看原会话，避免重复投递或重跑任务。
+
+## Windows 独立运行
+
+已有会话用原服务。需要独立运行时，在仅当前用户可访问的目录下选择一个新的套接字路径，前台运行 `py -3.12 "$HOME\.codex\scripts\project_event.py" --serve --sock "$privateDir\worker.sock"`。控制端连接这个套接字并创建会话，后续命令沿用同一个 `--sock`。结束时用 Ctrl+C 停止服务。
+
+脚本只在启动独立服务子进程时去掉继承的 `CODEX_WINDOWS_REGISTERED_CORE` 身份标记，保留沙箱和审批设置。桌面会话优先使用自带 CLI。独立终端经 PATH 找到 npm 启动脚本时，解析对应安装中的原生 `codex.exe`。
 
 ## 继续同一个 Worker
 
