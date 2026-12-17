@@ -48,9 +48,9 @@ Fix the source of recurring conflict. For example, an optional tool rule should 
 
 When updating model instructions, review existing rules that reward brevity at the expense of clarity or completeness. Evaluate an existing workload on representative tasks before changing its reasoning effort. See the [OpenAI prompting and migration guide](https://developers.openai.com/api/docs/guides/latest-model).
 
-### Subagents only by explicit request
+### Choose one delegation policy
 
-The [subagent-collaboration module](../templates/optional/subagent-context.md) requires the user to explicitly authorize subagents for the current task or a clearly stated scope. Ordinary task requests do not count. Within the authorized scope, pass a fresh task-specific context packet with the objective, necessary facts or file pointers, allowed actions, write ownership, and expected result. The main agent remains responsible for synthesis, integration, and completion.
+Use [explicit delegation](../templates/optional/subagent-context.md) for per-task approval or [project delegation](project-delegation.md) for standing permission to use one worker at a time within the current project. The main conversation owns delivery. A remote host can run part of the same project. Contact between projects requires a specific user request.
 
 ### Treat session location as a hint
 
@@ -81,7 +81,7 @@ The minimal core keeps only behavior that remains useful across most development
 The following are explicit choices rather than universal defaults:
 
 - conversation language and treatment of English technical identifiers;
-- subagent use only after explicit authorization, with fresh context and clear ownership;
+- per-task or project-scoped delegation with fresh context and clear ownership;
 - not using Git worktrees unless explicitly requested;
 - a recorded time zone;
 - detailed Git repository safeguards; and

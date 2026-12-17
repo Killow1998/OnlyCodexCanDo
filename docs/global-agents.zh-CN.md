@@ -27,6 +27,7 @@
 | [协作称呼](../templates/optional/collaboration-names.md) | 设置私有称呼，以协作开头鼓励独立判断。 |
 | [提交署名](../templates/optional/commit-attribution.zh-CN.md) | 助手提交自己参与完成的改动时，以共同作者署名，用户保留主作者身份。 |
 | [仅在明确要求时使用子 Agent](../templates/optional/subagent-context.md) | 用户未授权当前任务或范围时不委派。 |
+| [项目内委派](project-delegation.zh-CN.md) | 替代按次授权。当前项目可自主委派，每次最多一名执行者，支持事件等待与 SSH 执行。 |
 | [默认不使用 Git worktree](../templates/optional/no-worktrees.md) | 除非用户要求，否则留在当前 checkout。 |
 | [记录时区](../templates/optional/timezone.md) | Agent 创建的记录使用选定 IANA 时区。 |
 | [仓库安全](../templates/optional/repository-safety.md) | 增加 Git 与无关工作保护。 |

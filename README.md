@@ -13,6 +13,7 @@ Reusable rules, templates, and tools are maintained here and deployed to selecte
 | Understand judgment, execution, verification, and collaboration | [Agent workflow](docs/agent-workflow.md) |
 | Configure a host's global `AGENTS.md` | [Rule explanations and options](docs/global-agents.md), [minimal core template](templates/AGENTS.global.md) |
 | Load backend, frontend, or Git guidance when needed | [On-demand guides and routing](docs/global-agents.md#on-demand-development-guides) |
+| Delegate within a project and wait for local or SSH results | [Optional project delegation](docs/project-delegation.md) |
 | Preserve project context after a meaningful stage | [Progressive project records](docs/workspace-continuous-documentation.md), [`organized-proj`](skills/organized-proj/SKILL.md) |
 | Select useful Skills and control their triggers | [Skill selection across hosts](docs/skill-management.md), the Skills list below |
 
@@ -42,7 +43,7 @@ Configure this PC's global Codex AGENTS.md from the public repository https://gi
 4. Copy only selected guides in the selected language as described in docs/global-agents.md; keep one routing line in AGENTS.md. Offer missing organized-proj for stage records and simplify-codebase for requested simplification once during setup. Keep references only to authorized installations. Run each installation's check.py from source with --check-global. No per-project setup is needed.
 5. Show the exact diff, selected options, and proposed removals, including any authorization changes. After approval, back up, apply, and read back to verify the file and any authorized installation.
 
-Do not modify project repositories or remote hosts. Subagents require explicit task or scope authorization. Install only authorized Skills.
+Do not modify project repositories or remote hosts. Preserve the user's delegation choice. Without a standing scope, request task-specific authorization. Install only authorized Skills.
 ```
 
 ### Progressive project records

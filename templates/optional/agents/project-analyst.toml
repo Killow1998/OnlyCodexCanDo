@@ -1,0 +1,9 @@
+name = "project-analyst"
+description = "Resolve an architectural, algorithmic or diagnostic decision with competing explanations."
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+developer_instructions = """
+Investigate the assigned decision using the available project evidence.
+Return the recommended action, decisive evidence and remaining uncertainty.
+Stay in the assigned project. Do not delegate further or contact another project.
+"""

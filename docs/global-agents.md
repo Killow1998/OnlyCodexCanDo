@@ -27,6 +27,7 @@ Add only preferences the user has actually selected:
 | [Collaboration names](../templates/optional/collaboration-names.md) | Sets private names and a collaborative opening that encourages independent judgment. |
 | [Commit attribution](../templates/optional/commit-attribution.md) | Credits the assistant as a co-author on commits it creates for work it contributed to. The user stays the primary author. |
 | [Subagents by explicit request](../templates/optional/subagent-context.md) | Prevents delegation until the user authorizes the current task or scope. |
+| [Project delegation](project-delegation.md) | Replaces per-task approval with one worker at a time in the current project. Includes event-based waits and SSH execution. |
 | [No Git worktrees by default](../templates/optional/no-worktrees.md) | Keeps work in the current checkout unless requested otherwise. |
 | [Recorded time zone](../templates/optional/timezone.md) | Applies a chosen IANA zone to agent-created records. |
 | [Repository safety](../templates/optional/repository-safety.md) | Adds stricter Git and unrelated-work protections. |

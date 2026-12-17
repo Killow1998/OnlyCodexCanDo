@@ -13,6 +13,7 @@
 | 了解判断、执行、验证与协作原则 | [Agent 工作流](docs/agent-workflow.zh-CN.md) |
 | 配置一台主机的全局 `AGENTS.md` | [规则解读与可选项](docs/global-agents.zh-CN.md)、[最小核心模板](templates/AGENTS.global.md) |
 | 按需读取后端、前端或 Git 规范 | [规范与读取入口](docs/global-agents.zh-CN.md#按需开发规范) |
+| 在项目内委派，接收本地或 SSH 任务结果 | [可选的项目内委派](docs/project-delegation.zh-CN.md) |
 | 在重要阶段后保留项目上下文 | [渐进式项目记录](docs/workspace-continuous-documentation.zh-CN.md)、[`organized-proj`](skills/organized-proj/SKILL.md) |
 | 选择需要的 Skill，控制触发范围 | [Skill 选择与多主机使用](docs/skill-management.zh-CN.md)、下方的 Skills 清单 |
 
@@ -42,7 +43,7 @@
 4. 按 docs/global-agents.zh-CN.md 只复制已选规范与语言版本，AGENTS.md 中只留一条读取入口。配置阶段集中提供缺失的 organized-proj（阶段记录）和 simplify-codebase（主动要求的简化）安装选项，只保留获准安装的引用。每项安装完成后，从源码运行对应 check.py --check-global。无需逐项目配置。
 5. 展示准确的 diff、已选项和拟删除内容，说明授权变化。获准后备份、应用，读回核对文件和获准安装的内容。
 
-不要修改项目仓库或远端主机。子 Agent 需要针对任务或范围的明确授权。仅安装获准的 Skill。
+不要修改项目仓库或远端主机。沿用用户选定的委派方式，未获长期授权时按任务授权。仅安装获准的 Skill。
 ```
 
 ### 渐进式项目记录
