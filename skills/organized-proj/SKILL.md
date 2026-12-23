@@ -18,11 +18,11 @@ For unclear placement, stale records, or handoff needs, read [the editing guide]
 ## Reconcile only what changed
 
 - Update the authoritative passage; link to details instead of copying them into another report or `AGENTS.md`. Touch only records whose content changed.
-- Keep the current entry sufficient to continue: goal, relevant state and decisions, evidence locations, unfinished work, and the next action. Include the active worktree or runtime entry when needed to avoid resuming in the wrong place.
+- Make the current entry usable without chat history. Pair opaque IDs with their purpose; state the goal, results, decisions, evidence locations, open questions and next action. Include the active worktree or runtime entry when needed to avoid resuming in the wrong place.
 - Distinguish implementation, validation, deployment, and user acceptance wherever their states differ. Cover every agreed target; a local fix or documentation update does not prove delivery elsewhere. An assistant's claim alone is not implementation evidence.
 - Update superseded current guidance in place. Preserve dated historical results with their applicable version or conditions; add a supersession link where readers could mistake them for current instructions. Age alone does not make a record obsolete.
 - Keep README content focused on purpose, capabilities, first use, and material limitations. Update affected help and examples; put diagnostics and stage history in their existing records.
-- Retain useful design reasons; remove abandoned debate and repeated qualifications from current guidance. Record reusable lessons with their evidence and scope in the owning project, without turning an isolated error into a global rule.
+- Keep the reasons behind lasting decisions. When evidence rules out an approach, record what failed, under which conditions, and link to the evidence beside the decision. Remove obsolete debate, not the counterevidence.
 - Use an existing worklog only when there is new durable history to preserve. Record supported dates and outcomes, not command transcripts or a second copy of the current plan.
 
 ## Leave a clean, restartable workspace
