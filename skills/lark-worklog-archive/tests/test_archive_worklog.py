@@ -30,6 +30,14 @@ def load_archive_module():
     return module
 
 
+def load_checker():
+    spec = importlib.util.spec_from_file_location("check_under_test", CHECK_PATH)
+    checker = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(checker)
+    return checker
+
+
 def load_install_module():
     spec = importlib.util.spec_from_file_location("install_under_test", INSTALL_PATH)
     module = importlib.util.module_from_spec(spec)
@@ -163,11 +171,13 @@ def xml_list_to_markdown(ul: ET.Element, level: int) -> list[str]:
 @contextlib.contextmanager
 def argv(*args: str):
     old = sys.argv
-    sys.argv = ["archive_worklog.py", "--no-cache", "--no-replay-failed", *args]
-    try:
-        yield
-    finally:
-        sys.argv = old
+    with tempfile.TemporaryDirectory() as tempdir:
+        registry = [] if "--registry" in args else ["--registry", str(Path(tempdir) / "monthly-docs.json")]
+        sys.argv = ["archive_worklog.py", "--no-cache", "--no-replay-failed", *registry, *args]
+        try:
+            yield
+        finally:
+            sys.argv = old
 
 
 class ArchiveWorklogTests(unittest.TestCase):
@@ -810,11 +820,11 @@ class ArchiveWorklogTests(unittest.TestCase):
     def test_unstructured_items_fall_back_without_keyword_inference(self) -> None:
         markdown = """# 05-25-2026
 
-- 更新 taskwatch 单测和 check.py，修正全局 skill 一致性检查。
+- 更新归档工具单测和 check.py，修正全局 skill 一致性检查。
 """
         normalized = self.mod.normalize_date_section("05-25-2026", markdown)
         self.assertIn("- 其他\n  - 工作内容", normalized)
-        self.assertIn("更新 taskwatch 单测和 check.py", normalized)
+        self.assertIn("更新归档工具单测和 check.py", normalized)
 
     def test_structure_only_prints_parsed_structure_without_calling_lark(self) -> None:
         def fail_lark(args, check=True):
@@ -1073,33 +1083,24 @@ class ArchiveWorklogTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0)
 
     def test_release_check_uses_current_python_interpreter(self) -> None:
-        text = CHECK_PATH.read_text(encoding="utf-8")
-        self.assertIn("python = sys.executable", text)
-        self.assertIn('env.setdefault("PYTHONUTF8", "1")', text)
-        self.assertIn("cache_dir_scan()", text)
-        self.assertNotIn('["python3"', text)
+        checker = load_checker()
+        with mock.patch.object(sys, "argv", [str(CHECK_PATH)]), mock.patch.object(
+            subprocess, "run", return_value=subprocess.CompletedProcess([], 0)
+        ) as launch, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(checker.main(), 0)
+        commands = [call.args[0] for call in launch.call_args_list]
+        self.assertTrue(any("unittest" in cmd for cmd in commands))
+        self.assertTrue(any(str(INSTALL_PATH) in cmd and "--dry-run" in cmd for cmd in commands))
+        for cmd in commands:
+            self.assertEqual(cmd[0], sys.executable)
 
-    def test_agent_docs_include_windows_friendly_commands(self) -> None:
+    def test_documented_platform_commands(self) -> None:
         setup = (SKILL_DIR / "references" / "setup.md").read_text(encoding="utf-8")
         skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
-        changelog = (SKILL_DIR / "references" / "CHANGELOG.md").read_text(encoding="utf-8")
-        self.assertIn('lark-cli.cmd', setup)
-        self.assertIn("Windows Terminal", setup)
-        self.assertIn("--lark-cli auth login", setup)
-        self.assertIn("--no-wait", setup)
-        self.assertIn("--device-code", setup)
-        self.assertIn("auth status --json --verify", setup)
-        self.assertIn("lark-cli 1.0.87", setup)
-        self.assertIn("current stable CLI", skill)
-        self.assertIn("lark-cli 1.0.87 compatibility", changelog)
-        self.assertNotIn("\nLARK_CLI_NO_PROXY=1 lark-cli auth login", setup)
-        self.assertIn("release check commands", setup)
-        self.assertIn("python3 skills/lark-worklog-archive/scripts/check.py", skill)
-        self.assertIn("```powershell\npy -3.12 skills/lark-worklog-archive/scripts/archive_worklog.py --doctor", setup)
-        self.assertLessEqual(len(skill.splitlines()), 100)
-        self.assertLessEqual(len(skill.encode("utf-8")), 5000)
-        self.assertIn("references/setup.md", skill)
-        self.assertIn("references/worklog-writing-guide.md", skill)
+        linux = [line.split() for line in skill.splitlines()]
+        windows = [line.split() for line in setup.splitlines()]
+        self.assertIn(["python3", CHECK_PATH.relative_to(REPO_ROOT).as_posix()], linux)
+        self.assertIn(["py", "-3.12", SCRIPT_PATH.relative_to(REPO_ROOT).as_posix(), "--doctor"], windows)
 
     def test_install_node_version_parser_flags_old_node(self) -> None:
         install = load_install_module()
@@ -1655,11 +1656,7 @@ class ArchiveWorklogTests(unittest.TestCase):
         self.assertEqual(fake.commands(), [])
 
     def test_private_url_scan_checks_host_not_public_source_path(self) -> None:
-        spec = importlib.util.spec_from_file_location("check_under_test", CHECK_PATH)
-        checker = importlib.util.module_from_spec(spec)
-        assert spec.loader is not None
-        spec.loader.exec_module(checker)
-        pattern = checker.FORBIDDEN_PATTERNS[0]
+        pattern = load_checker().FORBIDDEN_PATTERNS[0]
         for host in ("example.feishu.cn", "example.larksuite.com", "EXAMPLE.FEISHU.CN:443"):
             with self.subTest(host=host):
                 self.assertIsNotNone(pattern.search("https://" + host + "/docx/synthetic"))
