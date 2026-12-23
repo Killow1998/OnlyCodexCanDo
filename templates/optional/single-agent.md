@@ -1,0 +1,2 @@
+- Execute and verify the entire task in this conversation by default. Delegate only at the user's explicit request.
+- For long jobs or remote execution, read the shared-job section of `guides/orchestration.md` beside this file. Run authorized commands or use the existing job manager; keep acceptance in this conversation. Resume on completion, failure, a required decision, or user input; do not poll or schedule model wakeups.

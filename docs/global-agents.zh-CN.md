@@ -27,7 +27,6 @@
 | [协作称呼](../templates/optional/collaboration-names.md) | 设置私有称呼，以协作开头鼓励独立判断。 |
 | [提交署名](../templates/optional/commit-attribution.zh-CN.md) | 助手提交自己参与完成的改动时，以共同作者署名，用户保留主作者身份。 |
 | [仅在明确要求时使用子 Agent](../templates/optional/subagent-context.md) | 用户未授权当前任务或范围时不委派。 |
-| [项目内委派](project-delegation.zh-CN.md) | 替代按次授权。当前项目可自主委派，每次最多一名执行者，支持事件等待与 SSH 执行。 |
 | [默认不使用 Git worktree](../templates/optional/no-worktrees.md) | 除非用户要求，否则留在当前 checkout。 |
 | [记录时区](../templates/optional/timezone.md) | Agent 创建的记录使用选定 IANA 时区。 |
 | [仓库安全](../templates/optional/repository-safety.md) | 增加 Git 与无关工作保护。 |
@@ -59,7 +58,7 @@
 
 只保留指向已安装规范的引用。这是要求 Agent 按条件主动读文件，不应假定 `@file.md` 自带条件加载功能；规范正文不复制进常驻核心。`templates/workspace/` 下的领域参考仍按需选用，避免重复安装内容重叠的 UI 规则。
 
-选用 `simplify-codebase` 时，若尚未安装，集中提供一次安装选项。Git 规范优先使用已安装的 Skill，未安装时也能直接执行。详见[安装提示词](../README.zh-CN.md#simplify-codebase)。
+选用 `simplify-codebase` 时，若尚未安装，集中提供一次安装选项。未安装该 Skill 时，将[备用提示](../templates/optional/guides/closeout.zh-CN.md)按原文件名 `closeout.zh-CN.md` 放在已安装的 `git.md` 旁，仅在简化或代码收尾时读取。详见[安装提示词](skill-management.zh-CN.md#simplify-codebase)。
 
 采用 `code.md` 后，将选定的编码和 lint 规则移出常驻全局文件；代码任务仍会读取，普通查询无需加载。
 
@@ -89,10 +88,43 @@ model_verbosity = "medium"
 
 第一项省略内置人格指令。第二项将回复的详细程度设为中等，需模型支持。详见[交流风格](https://learn.chatgpt.com/docs/config-file/config-basic#communication-style)和[模型设置](https://learn.chatgpt.com/docs/config-file/config-advanced#model-reasoning-verbosity-and-limits)。
 
-## 部署
+## 部署工作流
 
-按含义整合核心与已选偏好：合并重复内容，保留授权边界和读取条件。选用自主验证时，用新条目替换旧版的测试禁令和逐项审批要求，保留用户明确指定的限制和项目必跑检查。默认采用简短开头和紧凑列表，用户另有格式偏好时从其选择。省略模块标题、解释和示例；时区与规范入口各用一句。条件性流程留在链接指向的规范或 Skill 中。
+选择一种模式，把对应提示词交给目标主机上运行的 Codex。两种模式都使用[最小核心](../templates/AGENTS.global.md)、同一份[编排指南](../templates/optional/guides/orchestration.zh-CN.md)和[事件脚本](../scripts/project_event.py)，不需要逐项目安装。
 
-先检查现有全局文件，删除过时或重复规则，写入前展示最终文本。只询问尚未决定的选项。备份旧文件后，一次写入选定核心与选项并读回验证。主机部署不授权修改项目、远程写入、提交或发布。
+### 部署单 Agent
 
-多主机比较时，分别比较核心和已选选项。无法访问的主机保持“未核实”；主机清单和私有路径不进入本仓库。
+默认由当前会话执行并验收，仅在用户明确要求时委派。后台命令仍可唤醒原会话。
+
+```text
+请从 https://github.com/Killow1998/OnlyCodexCanDo.git 为这台主机配置单 Agent 模式。
+按 docs/global-agents.zh-CN.md 的「共用部署步骤」操作：用 templates/optional/single-agent.zh-CN.md 替换全局 AGENTS.md 中的委派条款，保留命令完成后的事件唤醒。不改委派开关，不安装或删除 Worker 角色。先展示拟议 diff，获准后再改这台主机。
+```
+
+### 部署多 Agent
+
+主会话自己处理小事；复杂任务交给一名 Worker，主会话负责决策和验收。把此模式选为默认，并不扩大任务本身的授权。
+
+```text
+请从 https://github.com/Killow1998/OnlyCodexCanDo.git 为这台主机配置多 Agent 模式。
+按 docs/global-agents.zh-CN.md 的「共用部署步骤」与 docs/project-delegation.zh-CN.md 的「选用」操作：把项目内委派条款并入全局 AGENTS.md，配置一名 Worker 的并发上限、主动委派提示和选定角色，安装共用事件脚本。委派只限选定项目与当前任务已获授权的范围；不扩大任务权限，也不授权跨项目。先展示拟议 diff，获准后再改这台主机。
+```
+
+### 共用部署步骤
+
+1. 确认实际使用的 Codex 主目录（`$CODEX_HOME`，默认为 `~/.codex`）与全局 `AGENTS.md`。检查现有规则、配置、指南与已安装的 Skills；保留本地修改，集中询问未定选项。
+2. 以 [最小核心](../templates/AGENTS.global.md) 为基础，按含义合并所选模式与偏好，保留授权边界和条件入口。只复制所选语言及指南，按规范改为安装文件名。把同语言的编排指南放在全局文件旁的 `guides/orchestration.md`，将事件脚本放到 Codex 主目录的 `scripts/project_event.py`；连接方式与依赖见[事件回传](project-delegation.zh-CN.md#接收任务结果)。
+3. 配置时集中提供 `organized-proj` 和 `simplify-codebase` 等适用的安装选项。拟议全局规则只引用选定的规范和 Skill。
+4. 展示准确 diff、所选项、拟删除内容和授权变化；获准后备份并应用，只安装获准的 Skill，再读回核对。从源码运行已安装 Skill 的 `check.py --check-global`。用新会话验证所选模式：单 Agent 默认独立完成任务；以一次短后台命令核对结果确实回到发起会话，不把 `started` 或 `queued` 当作送达。多 Agent 再以独立任务验证 Worker 交接。
+5. 只改目标主机。部署不授权更改项目仓库、远程主机、已有会话的权限或发布内容。
+
+### 切换模式
+
+重新使用目标模式的提示词。替换旧的模式条款，而不是叠加一条冲突的规则；保留编排指南、事件脚本和其他偏好。正在执行的任务按原约定收尾，在新会话验证切换结果。
+
+- **多 Agent → 单 Agent**：替换全局委派条款，保留工具和角色。若之前配置了 OCCD 主动委派提示，只移除该提示，不改功能开关。
+- **单 Agent → 多 Agent**：移除单 Agent 条款，按[多 Agent 配置](project-delegation.zh-CN.md#选用)合并所选角色、委派提示和并发上限。保留原来的授权、主模型和推理档位。
+
+参见 [Codex 的多 Agent 配置与模型选择](https://github.com/openai/codex/blob/main/codex-rs/core/src/config/mod.rs)。若受管理的客户端仍强制注入冲突指令，应说明冲突，不能只凭全局文件已写入就报告切换成功。
+
+多主机比较时，分别比较核心和已选选项。无法访问的主机保持「未核实」；主机清单和私有路径不进入本仓库。

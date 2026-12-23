@@ -81,3 +81,41 @@ policy:
 每项输出：文件与原句、可能影响、具体替换建议、是否改变权限。保留明确的批准要求；建议扩大权限时单独指出，不直接应用。
 按实际影响排序，不凑问题数量；有益的规则和证据不足的疑点也应区分。先给我可审阅建议，不修改配置、文件或外部状态。私有会话和主机信息不要放进公开仓库。
 ```
+
+## 安装 Skill
+
+下方命令使用相应组件的 Python 解释器，Linux 通常用 `python3`，Windows 例如 `py -3.12`。飞书归档脚本保留了 Python 3.8 的时区兼容逻辑。Ruff 的 `py310` 设置只作用于参与 lint 的文件。
+
+### `organizedProj`
+
+把下面的 Prompt 交给目标主机或 workspace 中的 Agent：
+
+```text
+请从 https://github.com/Killow1998/OnlyCodexCanDo.git 全局安装 organizedProj，来源为 skills/organized-proj（显示名 organizedProj，调用名 $organized-proj）。先比较已有副本并保留本地修改，然后从源码运行 python -B skills/organized-proj/scripts/check.py --check-global。本次安装不扫描或重写项目文档。分别报告实际发现检查和行为验证状态。
+```
+
+### `simplify-codebase`
+
+```text
+请从 https://github.com/Killow1998/OnlyCodexCanDo.git 全局安装 skills/simplify-codebase。先比较已有副本并保留本地修改，然后从源码运行 python -B skills/simplify-codebase/scripts/check.py --check-global。安装本身不执行代码清理；我要求代码收尾（包括“收尾推送”）、简化或相关审阅时读取 Skill，普通提交和推送不触发。
+```
+
+### `codex-home-audit`
+
+把下面的 Prompt 交给目标主机上的 Codex：
+
+```text
+请从 https://github.com/Killow1998/OnlyCodexCanDo.git 安装 codex-home-audit，只部署 skills/codex-home-audit，保留其他 Skills。先比较已有副本与源码，保留本地修改并展示冲突；安装后从源码运行 python -B skills/codex-home-audit/scripts/check.py --check-global，报告检查结果，不为消除差异而盲目覆盖。现在不要扫描或清理真实 CODEX_HOME。告诉我是否需要重开任务才能发现更新后的 Skill。
+```
+
+### `lark-worklog-archive`
+
+「整理项目进度」只更新本地记录。「把今天的项目进展归档到飞书工作记录」复用已有记录，只写当天的变化。可单独安装，有项目记录就能使用。更新指定的飞书项目文档请使用 `lark-doc`。
+
+```text
+请从 https://github.com/Killow1998/OnlyCodexCanDo.git 安装或更新 lark-worklog-archive。核对现有应用、配置和自定义文件。已有 CLI 用 lark-cli update --check --json 检查版本，按需执行 lark-cli update 升级到官方最新稳定版，保留凭据、已选 Skill 和本地修改。安装后从源码运行 python -B skills/lark-worklog-archive/scripts/check.py --check-global。只在我选用自动续期时配置系统定时任务。日常记录留在项目中，仅在我要求时上传到飞书。分别报告本地检查、用户授权和文档访问状态，私有配置与凭据留在本机。
+```
+
+需要自动续期时，在提示中加上「为当前用户启用飞书自动续期」。系统默认每三天检查一次。已过期的用户授权需要重新登录一次。[续期设置](../skills/lark-worklog-archive/references/setup.md#automatic-user-session-renewal)
+
+具体命令、授权排查和已验证版本见[安装说明](../skills/lark-worklog-archive/references/setup.md)。

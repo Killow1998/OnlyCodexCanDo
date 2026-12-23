@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">OCCD</title>
+  <desc id="desc">A golden coding companion with a terminal visor. A cyan and violet orbit brings a spark back home.</desc>
+  <defs>
+    <path id="back" d="M34 371C12 328 57 280 107 247"/>
+    <path id="front" d="M34 371C88 536 545 239 451 120"/>
+    <radialGradient id="gold" cx=".34" cy=".18" r=".84">
+      <stop stop-color="#fff18a"/>
+      <stop offset=".48" stop-color="#ffce49"/>
+      <stop offset=".84" stop-color="#f9ab27"/>
+      <stop offset="1" stop-color="#ed8618"/>
+    </radialGradient>
+    <linearGradient id="glass" x1=".25" y1="0" x2=".65" y2="1">
+      <stop stop-color="#344363"/>
+      <stop offset=".53" stop-color="#111932"/>
+      <stop offset="1" stop-color="#080c20"/>
+    </linearGradient>
+    <linearGradient id="orbit" gradientUnits="userSpaceOnUse" x1="31" y1="375" x2="469" y2="158">
+      <stop stop-color="#32e1f4"/>
+      <stop offset=".45" stop-color="#5eaeff"/>
+      <stop offset="1" stop-color="#bb8aff"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#111933" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none">
+      <use href="#back" stroke-width="31"/>
+      <use href="#back" stroke="url(#orbit)" stroke-width="15"/>
+    </g>
+    <circle cx="251" cy="253" r="178" fill="url(#gold)" stroke-width="15"/>
+    <path d="M123 178A150 150 0 0 1 300 111" fill="none" stroke="#fff6ae" stroke-width="11"/>
+    <g transform="rotate(-8 250 248)">
+      <path d="M105 189Q110 169 139 167Q251 157 363 167Q393 169 397 189L389 245Q383 294 337 295L164 295Q118 294 113 245Z" fill="url(#glass)" stroke-width="13"/>
+      <path d="M132 198Q133 191 148 191Q241 181 349 190" fill="none" stroke="#637397" stroke-width="6"/>
+      <path d="M168 216L200 240L168 264" fill="none" stroke="#56edff" stroke-width="17"/>
+      <path d="M235 263H277" fill="none" stroke="#bd9aff" stroke-width="17"/>
+      <path d="M315 244Q332 219 349 244" fill="none" stroke="#e3faff" stroke-width="14"/>
+      <path d="M215 320Q243 347 271 320" fill="none" stroke="#682e15" stroke-width="13"/>
+    </g>
+    <g fill="none">
+      <use href="#front" stroke-width="31"/>
+      <use href="#front" stroke="url(#orbit)" stroke-width="15"/>
+    </g>
+    <circle cx="93" cy="433" r="21" fill="#45e7fc" stroke-width="10"/>
+    <path d="M428 57Q437 110 486 119Q436 129 428 181Q418 129 370 119Q420 109 428 57Z" fill="#c397ff" stroke-width="12"/>
+  </g>
+</svg>

@@ -48,9 +48,11 @@ Fix the source of recurring conflict. For example, an optional tool rule should 
 
 When updating model instructions, review existing rules that reward brevity at the expense of clarity or completeness. Evaluate an existing workload on representative tasks before changing its reasoning effort. See the [OpenAI prompting and migration guide](https://developers.openai.com/api/docs/guides/latest-model).
 
-### Choose one delegation policy
+### Choose how work is executed
 
-Use [explicit delegation](../templates/optional/subagent-context.md) for per-task approval or [project delegation](project-delegation.md) for standing permission to use one worker at a time within the current project. The main conversation owns delivery. A remote host can run part of the same project. Contact between projects requires a specific user request.
+In [Single Agent](global-agents.md#set-up-single-agent), the current conversation executes and verifies the whole task unless the user explicitly requests delegation. In [Multi-Agent](global-agents.md#set-up-multi-agent), it handles small tasks directly and hands off substantial execution to one worker at a time. Delegate within the user's standing scope or obtain per-task authorization. A remote host can run part of the same project. Contact between projects requires a specific user request.
+
+Both modes can use [event delivery](project-delegation.md#receive-results) for long-running commands. The originating conversation retains acceptance. End the turn once the job has been accepted, the result can wake the origin and no independent work remains. Resume verification on completion, failure, a required decision, or user input. If the host requires an open turn, block on the event instead of repeatedly checking status.
 
 ### Treat session location as a hint
 
@@ -81,7 +83,7 @@ The minimal core keeps only behavior that remains useful across most development
 The following are explicit choices rather than universal defaults:
 
 - conversation language and treatment of English technical identifiers;
-- per-task or project-scoped delegation with fresh context and clear ownership;
+- single-agent or multi-agent execution; for delegation, per-task or project-scoped permission;
 - not using Git worktrees unless explicitly requested;
 - a recorded time zone;
 - detailed Git repository safeguards; and

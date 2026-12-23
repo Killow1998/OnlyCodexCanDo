@@ -81,3 +81,41 @@ Focus on autonomy, clarification, approval, completion, and verification stoppin
 For each finding, provide the file and original instruction, likely effect, exact proposed replacement, and whether authority changes. Preserve explicit approval requirements; flag any proposed expansion separately without applying it.
 Prioritize practical impact instead of a finding count. Separate useful rules from unproven concerns. Present reviewable suggestions before changing configuration, files, task titles, or external state. Keep private sessions and host details out of public repositories.
 ```
+
+## Install a Skill
+
+Use a compatible Python interpreter for the commands below (`python3` on Linux, for example `py -3.12` on Windows). The Lark archiver includes a Python 3.8 time-zone fallback. Ruff's `py310` setting applies to linted files.
+
+### `organizedProj`
+
+Give this prompt to the agent on the target host or workspace:
+
+```text
+Install organizedProj globally from https://github.com/Killow1998/OnlyCodexCanDo.git using skills/organized-proj (display name organizedProj, invocation $organized-proj). Compare existing copies and preserve local edits, then run python -B skills/organized-proj/scripts/check.py --check-global from source. Do not scan or rewrite project docs as part of installation. Report discovery checks separately from behavioral validation.
+```
+
+### `simplify-codebase`
+
+```text
+Install simplify-codebase globally from https://github.com/Killow1998/OnlyCodexCanDo.git using skills/simplify-codebase. Compare existing copies and preserve local edits, then run python -B skills/simplify-codebase/scripts/check.py --check-global from source. Installation does not run a code cleanup. Read the Skill for explicit code closeout (including “收尾推送”), simplification, or related review; Git-only commits and pushes do not trigger it.
+```
+
+### `codex-home-audit`
+
+Give this prompt to Codex on the target host:
+
+```text
+Install codex-home-audit from https://github.com/Killow1998/OnlyCodexCanDo.git, deploying only skills/codex-home-audit and preserving other Skills. Compare any installed copy with the source first, preserve local changes, and show conflicts. After installation, run python -B skills/codex-home-audit/scripts/check.py --check-global from source and report results; do not blindly overwrite files to eliminate differences. Do not scan or clean the actual CODEX_HOME. Tell me whether a new task is needed to discover the updated Skill.
+```
+
+### `lark-worklog-archive`
+
+“Update project progress” stays local. “Archive today's project progress to the Lark worklog” reuses existing records and publishes only that day's changes. The archive Skill also works independently with existing notes. For edits to a specific Lark project document, use `lark-doc`.
+
+```text
+Install or update lark-worklog-archive from https://github.com/Killow1998/OnlyCodexCanDo.git. Inspect the app, configuration, and custom files. For an existing CLI, run lark-cli update --check --json and use lark-cli update when needed to reach the latest official stable version. Preserve credentials, selected Skills, and local edits. Run python -B skills/lark-worklog-archive/scripts/check.py --check-global from source after installation. Schedule renewal only if I select it. Keep daily records in the project and upload only on request. Report local checks, user authorization, and document access separately. Keep credentials and private configuration on this host.
+```
+
+To enable [automatic renewal](../skills/lark-worklog-archive/references/setup.md#automatic-user-session-renewal), add “Enable Lark session renewal for the current user.” The scheduler checks every three days by default. An expired session needs a fresh login.
+
+See the [setup guide](../skills/lark-worklog-archive/references/setup.md) for commands, auth troubleshooting, and validated versions.

@@ -1,0 +1,10 @@
+[agents]
+max_concurrent_threads_per_session = 1
+
+[features.multi_agent_v2]
+enabled = true
+multi_agent_mode_hint_text = """
+Handle simple requests directly. For substantial work, delegate primary execution to one worker. Set fork_turns="none" for each new independent task; steer the same worker for follow-ups. Own the goal, constraints, decisions and acceptance in the main thread. Respect user scope and permissions.
+Use project-assistant for routine checks, project-developer for implementation, project-analyst for hard diagnoses and project-visual for UI inspection. Workers never delegate.
+Follow the orchestration guide for long tasks. Once a wake-up channel is confirmed, finish independent work and end the turn. Check the user's outcome and resolve contrary evidence without repeating the assignment.
+"""

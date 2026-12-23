@@ -4,7 +4,7 @@ This file is for Codex/Agent. Normal users should not need to run these commands
 
 ## User-Facing Install Prompt
 
-Use the install prompt in the [English README](../../../README.md#lark-worklog-archive) or [中文 README](../../../README.zh-CN.md#lark-worklog-archive). Keep the user-facing prompt there; this guide owns the detailed commands and troubleshooting.
+Use the install prompt in the [English Skill guide](../../../docs/skill-management.md#lark-worklog-archive) or [中文 Skill 指南](../../../docs/skill-management.zh-CN.md#lark-worklog-archive). This setup guide owns the detailed commands and troubleshooting.
 
 Local installation works offline with an existing CLI. Check user authorization for requested cloud access or automatic renewal. Ask for browser consent only when the diagnosed state requires it.
 

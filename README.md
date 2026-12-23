@@ -1,123 +1,33 @@
-# OnlyCodexCanDo
+<p align="center"><img src="assets/occd.svg" width="104" height="104" alt="OnlyCodexCanDo 标志"></p>
 
-English | [中文](README.zh-CN.md)
+<h1 align="center">OnlyCodexCanDo</h1>
 
-This is my agent workflow repository: a record of the collaboration principles, project workflows, reusable Skills, and lessons I use and refine through real development.
+<p align="center">中文 | <a href="README.en.md">English</a></p>
 
-Reusable rules, templates, and tools are maintained here and deployed to selected hosts and projects. Project progress and work records stay with their projects; lessons useful across projects are distilled back into this repository.
+OCCD 是一套可组合的 Codex 工作流。你可以让一个 Agent 独立完成任务，也可以让主会话协调一名 Worker。长任务交给后台，结果回来时再唤醒原会话。
 
-## Where to Start
+## 选一种模式
 
-| What you want to do | Start here |
-| --- | --- |
-| Understand judgment, execution, verification, and collaboration | [Agent workflow](docs/agent-workflow.md) |
-| Configure a host's global `AGENTS.md` | [Rule explanations and options](docs/global-agents.md), [minimal core template](templates/AGENTS.global.md) |
-| Load backend, frontend, or Git guidance when needed | [On-demand guides and routing](docs/global-agents.md#on-demand-development-guides) |
-| Delegate within a project and wait for local or SSH results | [Optional project delegation](docs/project-delegation.md) |
-| Preserve project context after a meaningful stage | [Progressive project records](docs/workspace-continuous-documentation.md), [`organized-proj`](skills/organized-proj/SKILL.md) |
-| Select useful Skills and control their triggers | [Skill selection across hosts](docs/skill-management.md), the Skills list below |
-
-After a meaningful stage, `organized-proj` updates existing project records as needed. Small edits need no record. Projects need no separate workflow installation or fixed directories. On request, `lark-worklog-archive` takes the selected day's progress from those records and merges it into the monthly Feishu/Lark worklog.
-
-## Deploy the Workflow
-
-The normal setup has one host-global entry point:
-
-| Path | Scope | Source |
+| 模式 | 谁来做 | 配置 |
 | --- | --- | --- |
-| Host-global behavior | One agent host, across its workspaces | [Core and option explanations](docs/global-agents.md), [minimal core](templates/AGENTS.global.md), selected optional modules, and global `organized-proj` when stage records are enabled |
-| Domain references | Loaded only when a task needs them | [Workspace references](templates/workspace/) for experiments, robotics, UI, and optional worklog formatting |
+| **单 Agent** | 当前会话自己调查、实施和验收。只有你明确要求时才委派。 | [部署单 Agent](docs/global-agents.zh-CN.md#部署单-agent) |
+| **多 Agent** | 小事直接做；复杂任务由一名 Worker 执行，主会话负责决策和验收。 | [部署多 Agent](docs/global-agents.zh-CN.md#部署多-agent) |
 
-Projects keep their own facts and records, but they need no separate workflow installation. Add a project-local rule only for a stable convention that cannot be discovered from existing files.
+两种模式共用同一套核心规则和事件脚本。普通进度不唤醒模型；任务完成、出错或 Worker 需要你做决定时，原会话再接手。
 
-### Configure a PC's global AGENTS.md
+[事件回传用法](docs/project-delegation.zh-CN.md#接收任务结果) | [切换模式](docs/global-agents.zh-CN.md#切换模式)
 
-Give the following prompt to the Codex agent running on that PC:
+## 这套工作流包含什么
 
-```text
-Configure this PC's global Codex AGENTS.md from the public repository https://github.com/Killow1998/OnlyCodexCanDo.git.
+- [全局规则与按需规范](docs/global-agents.zh-CN.md)：把跨项目通用规则放进主机的 `AGENTS.md`；编码、后端、前端和 Git 规范只在用到时读取。
+- [执行与验收](docs/agent-workflow.zh-CN.md)：按用户给定的边界推进，验证实际交付，不用中间指标代替结果。
+- [渐进式项目记录](docs/workspace-continuous-documentation.zh-CN.md)：重要阶段才更新现有记录，不强加目录结构。
 
-1. Read templates/AGENTS.global.md and docs/global-agents.md. Inspect this host and its existing global AGENTS.md; identify rules to keep, move behind progressive disclosure, or remove, including conflicts and obsolete details.
-2. Reuse my confirmed preferences. Explain relevant options and batch unresolved choices in one question; recommendations are not consent. Names, language, time zone, and other options are independent; resolve selected placeholders without publishing private values.
-3. Compose the core and selected preferences by meaning. Merge overlaps and shorten wording while preserving authorization and read triggers. Default to a short opening and compact list; omit module headings, explanations, and examples. Respect my explicit format preferences.
-4. Copy only selected guides in the selected language as described in docs/global-agents.md; keep one routing line in AGENTS.md. Offer missing organized-proj for stage records and simplify-codebase for requested simplification once during setup. Keep references only to authorized installations. Run each installation's check.py from source with --check-global. No per-project setup is needed.
-5. Show the exact diff, selected options, and proposed removals, including any authorization changes. After approval, back up, apply, and read back to verify the file and any authorized installation.
+## 按需安装 Skills
 
-Do not modify project repositories or remote hosts. Preserve the user's delegation choice. Without a standing scope, request task-specific authorization. Install only authorized Skills.
-```
-
-### Progressive project records
-
-No per-project setup is required. If you select and install `organized-proj`, the global rule calls it after a meaningful stage to update the affected project records. Domain references under `templates/workspace/` are read only when the task needs them.
-
-## Skills
-
-Select by task; installing everything is unnecessary. Each entry owns its detailed procedure and limitations.
-
-| Skill / plugin | Purpose | Selection and guidance |
+| Skill | 用途 | 安装 |
 | --- | --- | --- |
-| `codex-home-audit` | Diagnose Codex state size and startup issues | On-demand read-only inspection; cleanup needs separate approval. [Instructions](skills/codex-home-audit/SKILL.md) |
-| `lark-worklog-archive` | Publish project progress to a monthly Feishu/Lark worklog | Only on request. [Instructions](skills/lark-worklog-archive/SKILL.md) · [Setup, authorization, and validation status](skills/lark-worklog-archive/references/setup.md) |
-| `organizedProj` | Reconcile affected project docs and preserve verified lessons | Bounded stage close-out; reuse existing documents. [Instructions](skills/organized-proj/SKILL.md) |
-| `simplify-codebase` | Code closeout, simplification, and structural review | Preserves required behavior and removes comments in the requested implementation scope. [Instructions](skills/simplify-codebase/SKILL.md) |
-| `TaskWatch` | Long-job failure and completion notifications | Supports Agent Mail and SMTP. [Agent Mail setup](skills/taskwatch/references/agent-mail.md) · [Usage guide](skills/taskwatch/references/usage.md) |
-
-## Install A Skill
-
-Use a compatible Python interpreter for the commands below (`python3` on Linux, for example `py -3.12` on Windows). TaskWatch requires Python 3.9+. The Lark archiver includes a Python 3.8 time-zone fallback. Ruff's `py310` setting applies to linted files.
-
-### `organizedProj`
-
-Give this prompt to the agent on the target host or workspace:
-
-```text
-Install organizedProj globally from https://github.com/Killow1998/OnlyCodexCanDo.git using skills/organized-proj (display name organizedProj, invocation $organized-proj). Compare existing copies and preserve local edits, then run python -B skills/organized-proj/scripts/check.py --check-global from source. Do not scan or rewrite project docs as part of installation. Report discovery checks separately from behavioral validation.
-```
-
-### `simplify-codebase`
-
-```text
-Install simplify-codebase globally from https://github.com/Killow1998/OnlyCodexCanDo.git using skills/simplify-codebase. Compare existing copies and preserve local edits, then run python -B skills/simplify-codebase/scripts/check.py --check-global from source. Installation does not run a code cleanup. Read the Skill for explicit code closeout (including “收尾推送”), simplification, or related review; Git-only commits and pushes do not trigger it.
-```
-
-### `codex-home-audit`
-
-Give this prompt to Codex on the target host:
-
-```text
-Install codex-home-audit from https://github.com/Killow1998/OnlyCodexCanDo.git, deploying only skills/codex-home-audit and preserving other Skills. Compare any installed copy with the source first, preserve local changes, and show conflicts. After installation, run python -B skills/codex-home-audit/scripts/check.py --check-global from source and report results; do not blindly overwrite files to eliminate differences. Do not scan or clean the actual CODEX_HOME. Tell me whether a new task is needed to discover the updated Skill.
-```
-
-### `lark-worklog-archive`
-
-“Update project progress” stays local. “Archive today's project progress to the Lark worklog” reuses existing records and publishes only that day's changes. The archive Skill also works independently with existing notes. For edits to a specific Lark project document, use `lark-doc`.
-
-```text
-Install or update lark-worklog-archive from https://github.com/Killow1998/OnlyCodexCanDo.git. Inspect the app, configuration, and custom files. For an existing CLI, run lark-cli update --check --json and use lark-cli update when needed to reach the latest official stable version. Preserve credentials, selected Skills, and local edits. Run python -B skills/lark-worklog-archive/scripts/check.py --check-global from source after installation. Schedule renewal only if I select it. Keep daily records in the project and upload only on request. Report local checks, user authorization, and document access separately. Keep credentials and private configuration on this host.
-```
-
-To enable [automatic renewal](skills/lark-worklog-archive/references/setup.md#automatic-user-session-renewal), add “Enable Lark session renewal for the current user.” The scheduler checks every three days by default. An expired session needs a fresh login.
-
-See the [setup guide](skills/lark-worklog-archive/references/setup.md) for commands, auth troubleshooting, and validated versions.
-
-### `TaskWatch`
-
-Use [Agent Mail setup](skills/taskwatch/references/agent-mail.md) for command-exit and goal-terminal alerts, or the [usage guide](skills/taskwatch/references/usage.md) for SMTP and Linux progress reports. Select the recipient and notification content before enabling delivery.
-
-After copying the Skill, run `python -B skills/taskwatch/scripts/check.py --check-global` from source. After enabling notifications, verify event detection and actual email delivery. Keep credentials in private local configuration.
-
-## Keep Improving
-
-1. Try a workflow in a real project and record results, problems, and evidence in that project's worklog.
-2. When a lesson is reusable, update the relevant OCCD rule, template, Skill, or existing guide, retaining useful context and reasons for the choice.
-3. Maintain one primary source for each fact and link to it from the README. Lessons can justify removing or merging rules as well as adding them.
-4. After source and documentation changes, update only authorized hosts or projects and verify behavior. A repository update does not mean every installed copy has been updated.
-
-## Repository Rules
-
-- Publish only curated knowledge that is safe and useful across projects. Keep raw sessions, host inventories, credentials, and private runtime state in a separately governed private layer.
-- Use HTTPS clone instructions for public users.
-- Keep real user configuration in ignored local files or user config directories.
-- Do not commit secrets, tokens, Feishu/Lark document URLs, OpenID values, app IDs, private API endpoints, or real registry values.
-
-Development notes for `lark-worklog-archive` are tracked in [skills/lark-worklog-archive/references/todo.md](skills/lark-worklog-archive/references/todo.md).
+| <a name="organizedproj"></a>[`organizedProj`](skills/organized-proj/SKILL.md) | 整理本次影响的项目记录，留下经过验证的经验。 | [安装提示词](docs/skill-management.zh-CN.md#organizedproj) |
+| <a name="simplify-codebase"></a>[`simplify-codebase`](skills/simplify-codebase/SKILL.md) | 代码收尾、简化和结构审阅。 | [安装提示词](docs/skill-management.zh-CN.md#simplify-codebase) |
+| <a name="codex-home-audit"></a>[`codex-home-audit`](skills/codex-home-audit/SKILL.md) | 诊断 Codex 状态目录占用和启动问题。 | [安装提示词](docs/skill-management.zh-CN.md#codex-home-audit) |
+| <a name="lark-worklog-archive"></a>[`lark-worklog-archive`](skills/lark-worklog-archive/SKILL.md) | 按请求把项目进展归档到飞书月度工作记录。 | [安装提示词](docs/skill-management.zh-CN.md#lark-worklog-archive) |

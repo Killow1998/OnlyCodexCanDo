@@ -1,16 +1,8 @@
 # Review, Commits, and Pushes
 
-Read for review, simplification, code closeout, commits, or pushes. Explicit code closeout, including “代码收尾” and “收尾推送”, requests the full reduction below; “收尾推送” then commits and pushes. Review-only requests produce findings. Git-only commit or push requests go directly to the final section.
-
-## Code closeout, simplification, and review
-
-Enter code closeout and global refactoring: deeply simplify and restructure the current codebase within its existing functionality. Add no features; focus on reducing code, decoupling responsibilities, and improving architecture.
-
-Remove meaningless repeated null checks and defensive boundary checks. Before introducing complex logic for hypothetical low-probability concurrency or security scenarios, agree with the user on the concrete risk, likelihood, and code cost. Validate external input at the system entry and convert it to definite types; trust that contract internally and remove repeated validation. Remove abstractions and designs that serve no purpose. Inline logic used only once when it has no independent complexity; avoid unnecessary try/catch blocks and function splitting. Remove all code comments in scope, abandoned code, and redundant explanations so the code explains itself and reflects the current design.
-
-Review data and control flow across the codebase and fix structural causes rather than local symptoms. Preserve readability and extensibility, clarify module boundaries, and remove implicit coupling so changing or adding a module does not require system-wide debugging. Split overloaded files along cohesive responsibilities.
-
-When installed, `simplify-codebase` defines the closeout procedure. Otherwise use the guidance above. In either case, apply the global verification policy when assessing regression value.
+- Review only: report findings without edits. For a plain commit or push, go directly to the next section.
+- For simplification or code closeout, use `simplify-codebase` if installed. If absent, read the [fallback prompt](closeout.md). Respect the requested scope for targeted work. Explicit code closeout (“代码收尾”) covers the codebase within existing functionality; “收尾推送” then commits and pushes.
+- Apply the global verification policy when assessing regression value.
 
 ## Commit and push
 
